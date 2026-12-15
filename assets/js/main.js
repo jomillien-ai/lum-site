@@ -1,0 +1,380 @@
+/* =====================================================================
+   LŪM — moteur du site (aucune dépendance)
+   Le contenu se modifie dans content.js, pas ici.
+   ===================================================================== */
+{
+const D = window.LUM || {};
+/* Une photo peut être citée par son numéro de photothèque ("09") */
+const LIB = D.library || {};
+const pic = r => typeof r === 'string'
+  ? { id: r, src: `assets/photos/${r}-l.jpg`, thumb: `assets/photos/${r}-m.jpg`, ...(LIB[r] || {}) }
+  : (r && r.id && !r.src ? { ...pic(r.id), ...r } : r);
+(D.photoProjects || []).forEach(p => p.photos = (p.photos || []).map(pic));
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Texte : échappement + repérage des [emplacements] ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isTodo = s => /\[[^\]]+\]/.test(String(s ?? ''));
+const t = s => esc(s).replace(/\[([^\]]+)\]/g, '<span class="todo" title="À remplir dans content.js">$1</span>');
+const plain = s => String(s ?? '').replace(/\[([^\]]+)\]/g, '$1');
+const ratioName = (w, h) => {
+  const r = w / h, known = [[3,2],[2,3],[16,9],[9,16],[4,5],[5,4],[4,3],[3,4],[1,1],[2.39,1]];
+  const k = known.find(([a,b]) => Math.abs(a/b - r) < .02);
+  return k ? `${k[0]}:${k[1]}` : (r > 1 ? 'horizontal' : 'vertical');
+};
+
+/* ---------- Logo (SVG du titre Lūm, accent Spectre) ---------- */
+let logoN = 0;
+const LOGO = () => { const id = 'spx' + (logoN++); return `<svg viewBox="-17.38 -280.48 647.23 295.65" role="img" aria-label="Lūm"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="93.31" x2="261.52"><stop offset="0" stop-color="#FFB000"/><stop offset=".2" stop-color="#FF4D2E"/><stop offset=".4" stop-color="#E0218A"/><stop offset=".6" stop-color="#6A3CFF"/><stop offset=".8" stop-color="#1E9BFF"/><stop offset="1" stop-color="#20E3D2"/></linearGradient></defs><path transform="translate(-23.91 0) scale(0.33210 -0.33210)" d="M123 0Q95 32 83.5 72.5Q72 113 72 179V800H234V196Q234 120 251.0 77.5Q268 35 296 6V0Z" fill="currentColor"/><path transform="translate(61.92 0) scale(0.36900 -0.36900)" d="M243 -14Q149 -14 101.5 49.5Q54 113 54 243V528H216V264Q216 190 238.0 153.5Q260 117 305 117Q332 117 351.5 130.5Q371 144 384.5 168.5Q398 193 404.5 225.0Q411 257 411 295V528H572V214V0H444L441 163H421Q406 101 383.5 61.5Q361 22 327.0 4.0Q293 -14 243 -14Z" fill="currentColor"/><path transform="translate(277.42 0) scale(0.36900 -0.36900)" d="M62 0V341V528H189L191 373H211Q225 430 248.0 467.5Q271 505 304.0 523.5Q337 542 381 542Q427 542 457.5 522.5Q488 503 506.0 465.5Q524 428 530 373H547Q563 432 589.0 469.5Q615 507 651.0 524.5Q687 542 729 542Q774 542 807.5 524.5Q841 507 863.5 472.5Q886 438 897.0 386.5Q908 335 908 267V0H746V247Q746 300 737.5 335.0Q729 370 711.0 387.5Q693 405 665 405Q633 405 610.5 384.0Q588 363 576.5 323.0Q565 283 565 228V0H404V247Q404 300 395.5 335.0Q387 370 369.5 387.5Q352 405 323 405Q291 405 268.5 384.0Q246 363 234.5 323.0Q223 283 223 228V0Z" fill="currentColor"/><rect x="85.93" y="-270.48" width="168.21" height="31.37" fill="#FFB000" opacity=".85"/><rect x="100.69" y="-263.1" width="168.21" height="31.37" fill="#20E3D2" opacity=".85"/><rect x="93.31" y="-266.79" width="168.21" height="31.37" fill="url(#${id})"/></svg>`; };
+$$('[data-logo]').forEach(el => el.insertAdjacentHTML('afterbegin', LOGO()));
+
+/* ---------- En-tête ---------- */
+const head = $('.head');
+const onScroll = () => head && head.classList.toggle('solid', scrollY > 40 || !document.body.dataset.hero);
+onScroll(); addEventListener('scroll', onScroll, { passive: true });
+const menuBtn = $('.menuBtn');
+menuBtn?.addEventListener('click', () => {
+  const open = document.body.classList.toggle('menuOpen');
+  menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? 'Close' : 'Menu';
+});
+$$('.nav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menuOpen'); }));
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menuOpen')) menuBtn.click(); });
+
+/* Transition de sortie pour les navigateurs sans View Transitions */
+if (!('onpagereveal' in window) && !reduce) {
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.pathname === location.pathname || /^(mailto|tel):/.test(a.href)) return;
+    e.preventDefault(); document.body.classList.add('leaving');
+    setTimeout(() => location.href = a.href, 260);
+  });
+  addEventListener('pageshow', () => document.body.classList.remove('leaving'));
+}
+
+/* ---------- Apparitions douces ---------- */
+const io = 'IntersectionObserver' in window && !reduce
+  ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' })
+  : null;
+const reveal = (root = document) => $$('.rv:not(.in)', root).forEach(el => io ? io.observe(el) : el.classList.add('in'));
+const fadeImgs = (root = document) => $$('img[data-fade]', root).forEach(img => {
+  const ok = () => img.classList.add('ok');
+  img.complete && img.naturalWidth ? ok() : img.addEventListener('load', ok, { once: true });
+  img.addEventListener('error', () => img.replaceWith(Object.assign(document.createElement('div'), { className: 'ph', innerHTML: '<span><b>Image introuvable</b>Vérifier le chemin dans content.js</span>' })), { once: true });
+});
+const settle = root => { fadeImgs(root); reveal(root); };
+
+/* ---------- Médias ---------- */
+const ph = (w = 3, h = 2, what = 'Photo') => `<div class="ph"><span><b>${what} à venir</b>Format ${ratioName(w, h)} · emplacement à remplacer</span></div>`;
+const img = (p, alt, eager) => p && p.src
+  ? `<img src="${esc(p.thumb || p.src)}" alt="${esc(plain(alt ?? p.alt ?? ''))}" ${p.w > 10 ? `width="${p.w}" height="${p.h}"` : ''} loading="${eager ? 'eager' : 'lazy'}" decoding="async" data-fade>`
+  : ph(p?.w, p?.h);
+const coverOf = pr => pr.photos?.[pr.cover || 0] || pr.photos?.[0] || { w: 3, h: 2 };
+const embedURL = f => f.provider === 'youtube'
+  ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.id)}?autoplay=1&rel=0&modestbranding=1`
+  : `https://player.vimeo.com/video/${encodeURIComponent(f.id)}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`;
+const player = (f, cls = '') => {
+  const inner = f.id
+    ? `<button class="poster" data-embed="${esc(embedURL(f))}" aria-label="Lire ${esc(plain(f.title))}">${f.poster ? `<img src="${esc(f.poster)}" alt="" loading="lazy" decoding="async" data-fade class="ok">` : '<div class="ph"></div>'}<span class="play"></span></button>`
+    : `${ph(16, 9, 'Vidéo')}<span class="note">Vimeo ou YouTube · ajouter l'identifiant dans content.js</span>`;
+  return `<div class="player ${cls}">${inner}</div>`;
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-embed]'); if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = b.dataset.embed; f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label') || 'Vidéo';
+  b.replaceWith(f);
+});
+
+/* ---------- Grille justifiée (ratios d'origine, rangées alignées) ---------- */
+const ratioOf = p => new Promise(res => {
+  if (p.w && p.h) return res(p.w / p.h);
+  if (!p.src) return res(3 / 2);
+  const i = new Image(); i.onload = () => res(i.naturalWidth / i.naturalHeight || 1.5); i.onerror = () => res(1.5); i.src = p.src;
+});
+async function justified(box, photos, onOpen) {
+  const rs = await Promise.all(photos.map(ratioOf));
+  const draw = () => {
+    const W = box.clientWidth; if (!W) return;
+    const g = W < 600 ? 8 : 12, target = W < 600 ? 0 : W < 1000 ? 300 : Math.min(460, innerHeight * .52);
+    box.style.setProperty('--g', g + 'px');
+    const rows = []; let row = [], sum = 0;
+    rs.forEach((r, i) => {
+      row.push(i); sum += r;
+      if (!target || (W - g * (row.length - 1)) / sum <= target) { rows.push({ row, sum, full: true }); row = []; sum = 0; }
+    });
+    if (row.length) rows.push({ row, sum, full: false });
+    box.innerHTML = rows.map(({ row, sum, full }) => {
+      let h = (W - g * (row.length - 1)) / sum;
+      if (!full) h = Math.min(h, target || h);
+      return `<div class="row">${row.map(i => `<button class="cell rv" style="width:${(rs[i] * h).toFixed(2)}px;height:${h.toFixed(2)}px" data-i="${i}" aria-label="Agrandir la photo ${i + 1}">${photos[i].src ? img(photos[i]) : ph(photos[i].w, photos[i].h)}<span class="num">${String(i + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}</span></button>`).join('')}</div>`;
+    }).join('');
+    box.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+    fadeImgs(box);
+  };
+  draw();
+  let lastW = box.clientWidth;
+  const ro = new ResizeObserver(() => { if (Math.abs(box.clientWidth - lastW) > 4) { lastW = box.clientWidth; draw(); } });
+  ro.observe(box);
+  box.addEventListener('click', e => { const c = e.target.closest('.cell'); if (c) onOpen(+c.dataset.i); });
+}
+
+/* ---------- Lightbox ---------- */
+const lb = document.createElement('div');
+lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Visionneuse');
+lb.innerHTML = `<div class="bar"><span class="count"></span><button class="close">Close ✕</button></div><div class="stage"><button class="nav2 prev" aria-label="Précédente">←</button><div class="pic"></div><button class="nav2 next" aria-label="Suivante">→</button></div><div class="cap"></div>`;
+document.body.append(lb);
+let L = { list: [], i: 0, from: null };
+const show = i => {
+  const n = L.list.length; L.i = (i + n) % n; const p = L.list[L.i];
+  $('.count', lb).textContent = `${String(L.i + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+  $('.pic', lb).outerHTML = p.src
+    ? `<img class="pic" src="${esc(p.src)}" alt="${esc(plain(p.alt || p.cap || ''))}">`
+    : `<div class="pic ph" style="--r:${(p.w || 3) / (p.h || 2)}"><span><b>Photo à venir</b>Format ${ratioName(p.w || 3, p.h || 2)}</span></div>`;
+  $('.cap', lb).innerHTML = t(p.cap || '');
+  [-1, 1].forEach(d => { const q = L.list[(L.i + d + n) % n]; if (q?.src) new Image().src = q.src; });
+};
+const openLB = (list, i) => { L = { list, i, from: document.activeElement }; show(i); lb.classList.add('open'); document.documentElement.style.overflow = 'hidden'; $('.close', lb).focus(); };
+const closeLB = () => { lb.classList.remove('open'); document.documentElement.style.overflow = ''; L.from?.focus?.(); };
+$('.close', lb).onclick = closeLB;
+$('.prev', lb).onclick = () => show(L.i - 1);
+$('.next', lb).onclick = () => show(L.i + 1);
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('stage')) closeLB(); });
+addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLB();
+  if (e.key === 'ArrowRight') show(L.i + 1);
+  if (e.key === 'ArrowLeft') show(L.i - 1);
+});
+let sx = null;
+lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+lb.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(L.i + (dx < 0 ? 1 : -1)); sx = null; });
+
+/* ---------- Petits blocs réutilisés ---------- */
+const projects = D.photoProjects || [];
+const workTile = (pr, i) => {
+  const c = coverOf(pr);
+  return `<a class="work rv" href="photography.html#${esc(pr.slug)}" style="--r:${(c.w || 3)}/${(c.h || 2)}">
+    <div class="frame">${img(c, `${pr.artist} — ${pr.event}`)}</div>
+    <div class="meta"><div><h3>${t(pr.artist)}</h3><p class="sub">${t(pr.event)}</p></div><span class="label">${t(pr.city)}<br>${t(pr.date)}</span></div></a>`;
+};
+const filmCard = f => `<article class="film rv">${player(f)}<h3>${t(f.title)}</h3><div class="sub"><span>${t(f.artist)}</span><span>${t(f.venue)}</span><span>${t(f.date)}</span><span>${esc(f.type)}</span></div></article>`;
+const filmFeature = f => `<article class="filmFeature rv">${player(f, 'scope')}<div class="filmMeta"><h3>${t(f.title)}</h3><dl><dt>Artist</dt><dd>${t(f.artist)}</dd></dl><dl><dt>Venue · Date</dt><dd>${t(f.venue)} · ${t(f.date)}</dd></dl><dl><dt>Type</dt><dd>${esc(f.type)}</dd></dl></div></article>`;
+const mailLink = m => isTodo(m) || !m ? `<span>${t(m || '[email]')}</span>` : `<a href="mailto:${esc(m)}">${esc(m)}</a>`;
+const igLink = (url, handle) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">Instagram ${t(handle || '')}</a>` : `<span>Instagram ${t(handle || '[@instagram]')}</span>`;
+const memberCard = m => `<article class="member rv"><div class="frame">${img({ src: m.portrait, w: 800, h: 1000 }, `${plain(m.name)}, ${m.role}`)}</div>
+  <p class="role">${esc(m.role)}</p><h3>${t(m.name)}</h3><p class="bio">${t(m.bio)}</p>
+  <div class="links">${igLink(m.instagram, m.instagramHandle)}${mailLink(m.email)}</div></article>`;
+const bestEmail = () => [D.site?.email, ...(D.members || []).map(m => m.email)].find(m => m && !isTodo(m));
+
+const fill = (sel, html) => { const el = $(sel); if (el) { el.innerHTML = html; settle(el); } return el; };
+const toast = msg => { let el = $('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); } el.textContent = msg; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); };
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); toast('Adresse copiée'); } catch { toast(b.dataset.copy); }
+});
+// Bouton de contact : écrit à l'adresse générale, sinon à un membre, sinon descend vers les coordonnées
+$$('[data-contact]').forEach(a => { const m = bestEmail(); a.href = m ? `mailto:${m}?subject=${encodeURIComponent('Collaboration — Lūm')}` : 'contact.html#coordonnees'; });
+
+/* Textes communs */
+$$('[data-signature]').forEach(el => el.innerHTML = t(D.site?.signature));
+$$('[data-intro]').forEach(el => el.innerHTML = t(D.site?.intro));
+$$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+$$('[data-ig]').forEach(el => { if (D.site?.instagram) { el.href = D.site.instagram; el.hidden = false; } });
+
+
+/* =================== Vitrine : affiches au centre, photos autour =================== */
+function vitrine() {
+  const box = $('#vt'); if (!box) return;
+  const SC = D.showcase || {};
+  const KEY = 'lum-arrange-v1';
+  const arranging = () => location.hash === '#arranger';
+  let A = { posters: (SC.posters || []).map(p => typeof p === 'string' ? { id: p } : { ...p }), left: [...(SC.left || [])], right: [...(SC.right || [])] };
+  if (arranging()) { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.posters) A = s; } catch {} }
+  let idx = 0, mobile = false;
+
+  const draw = () => {
+    const P = A.posters.map(pic), L = A.left.map(pic), R = A.right.map(pic);
+    const sides = [...L, ...R].map(p => ({ ...p, cap: p.caption || '' }));
+    const side = (p, k) => `<button class="vtS rv" data-si="${k}" style="--r:${p.w || 3}/${p.h || 2}" aria-label="Agrandir">${img(p)}</button>`;
+    box.innerHTML = `<div class="vtCol l">${L.map((p, i) => side(p, i)).join('')}</div>
+      <div class="vtStage"><div class="vtPosters">${P.map((p, i) => `<button class="vtP${i === idx ? ' on' : ''}" data-pi="${i}" aria-label="${esc(plain(p.artist))} — ${esc(plain(p.caption))}">${img(p, `${p.artist} — ${p.caption}`, i < 2)}</button>`).join('')}</div>
+        <div class="vtCap"><strong></strong><span></span></div>
+        <div class="vtDots" role="tablist">${P.map((p, i) => `<button role="tab" data-dot="${i}" aria-label="Affiche ${i + 1}"></button>`).join('')}</div></div>
+      <div class="vtCol r">${R.map((p, i) => side(p, L.length + i)).join('')}</div>`;
+    settle(box);
+    box.onclick = e => {
+      const d = e.target.closest('[data-dot]'), pp = e.target.closest('[data-pi]'), sp = e.target.closest('[data-si]');
+      if (d) return goTo(+d.dataset.dot, true);
+      if (pp) return openLB(P.map(p => ({ ...p, cap: `${p.artist} — ${p.caption}` })), +pp.dataset.pi);
+      if (sp) openLB(sides, +sp.dataset.si);
+    };
+    setActive(Math.min(idx, P.length - 1));
+  };
+  const setActive = i => {
+    const P = A.posters; if (!P.length) return; idx = i;
+    $$('.vtP', box).forEach((el, k) => el.classList.toggle('on', k === i));
+    $$('[data-dot]', box).forEach((el, k) => el.setAttribute('aria-selected', k === i));
+    $('.vtCap strong', box).innerHTML = t(P[i].artist || '');
+    $('.vtCap span', box).innerHTML = t(P[i].caption || '');
+  };
+  const goTo = (i, scroll) => {
+    if (mobile) { $$('.vtP', box)[i]?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' }); return setActive(i); }
+    if (!scroll) return setActive(i);
+    const r = box.getBoundingClientRect(), span = r.height - innerHeight * .6, n = A.posters.length;
+    scrollTo({ top: scrollY + r.top - innerHeight * .3 + span * ((i + .5) / n), behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const onScroll = () => {
+    if (mobile) return;
+    const r = box.getBoundingClientRect(), n = A.posters.length; if (!n) return;
+    const prog = Math.min(.999, Math.max(0, (innerHeight * .3 - r.top) / (r.height - innerHeight * .6)));
+    const i = Math.floor(prog * n); if (i !== idx) setActive(i);
+  };
+  const mq = matchMedia('(max-width: 899px)');
+  const setMode = () => { mobile = mq.matches; };
+  mq.addEventListener('change', setMode); setMode();
+  addEventListener('scroll', onScroll, { passive: true });
+  box.addEventListener('scroll', e => {
+    const sc = e.target; if (!mobile || !sc.classList?.contains('vtPosters')) return;
+    const items = $$('.vtP', sc), mid = sc.scrollLeft + sc.clientWidth / 2;
+    let best = 0; items.forEach((el, k) => { if (Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid) < Math.abs(items[best].offsetLeft + items[best].offsetWidth / 2 - mid)) best = k; });
+    if (best !== idx) setActive(best);
+  }, { capture: true, passive: true });
+  draw();
+
+  /* ----- Mode « Arranger » (ajouter #arranger à l'adresse) ----- */
+  const panel = document.createElement('aside');
+  panel.className = 'arr'; panel.setAttribute('aria-label', 'Arranger la vitrine');
+  document.body.append(panel);
+  const rows = [['posters', 'Affiches (au centre)'], ['left', 'Photos à gauche'], ['right', 'Photos à droite'], ['spare', 'Photothèque (non utilisées)']];
+  const ids = k => k === 'posters' ? A.posters.map(p => p.id) : k === 'spare'
+    ? Object.keys(LIB).filter(id => !A.left.includes(id) && !A.right.includes(id) && !A.posters.some(p => p.id === id)) : A[k];
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch {} draw(); renderPanel(); };
+  const move = (from, i, to, j) => {
+    const take = from === 'posters' ? A.posters.splice(i, 1)[0] : from === 'spare' ? { id: ids('spare')[i] } : { id: A[from].splice(i, 1)[0] };
+    if (to === 'spare') return save();
+    if (to === 'posters') A.posters.splice(j ?? A.posters.length, 0, take.artist ? take : { id: take.id, artist: '[Artiste]', caption: '[Titre de l\'affiche]' });
+    else A[to].splice(j ?? A[to].length, 0, take.id);
+    save();
+  };
+  const snippet = () => `    posters: [\n${A.posters.map(p => `      { id: "${p.id}", artist: ${JSON.stringify(p.artist || '')}, caption: ${JSON.stringify(p.caption || '')} }`).join(',\n')}\n    ],\n    left:  [${A.left.map(x => `"${x}"`).join(', ')}],\n    right: [${A.right.map(x => `"${x}"`).join(', ')}]`;
+  let drag = null;
+  const renderPanel = () => {
+    panel.innerHTML = `<header><strong>Arranger la vitrine</strong><span>Glissez les photos d'une ligne à l'autre, ou utilisez les flèches. Rien n'est publié : copiez ensuite la liste dans content.js.</span></header>
+      ${rows.map(([k, label]) => `<section><h4>${label}</h4><div class="arrRow" data-row="${k}">${ids(k).map((id, i) => `<figure draggable="true" data-row="${k}" data-i="${i}"><img src="assets/photos/${esc(id)}-m.jpg" alt="" loading="lazy"><figcaption>${esc(id)}</figcaption><span>${k !== 'spare' ? `<button data-mv="-1" aria-label="Avancer">←</button><button data-mv="1" aria-label="Reculer">→</button><button data-rm aria-label="Retirer">✕</button>` : `<button data-add="left">+G</button><button data-add="right">+D</button><button data-add="posters">+A</button>`}</span></figure>`).join('')}</div></section>`).join('')}
+      <footer><button class="btn full" data-copy-arr>Copier pour content.js</button><button class="btn" data-reset>Revenir à content.js</button><a class="btn" href="#">Fermer</a></footer>`;
+  };
+  panel.addEventListener('click', async e => {
+    const f = e.target.closest('figure'), b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.copyArr !== undefined) { try { await navigator.clipboard.writeText(snippet()); toast('Copié : remplacez posters / left / right dans content.js'); } catch { toast('Copie refusée par le navigateur'); } return; }
+    if (b.dataset.reset !== undefined) { try { localStorage.removeItem(KEY); } catch {} location.reload(); return; }
+    if (!f) return;
+    const row = f.dataset.row, i = +f.dataset.i;
+    if (b.dataset.add) return move('spare', i, b.dataset.add);
+    if (b.dataset.rm !== undefined) return move(row, i, 'spare');
+    const j = i + +b.dataset.mv, list = row === 'posters' ? A.posters : A[row];
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]]; save();
+  });
+  panel.addEventListener('dragstart', e => { const f = e.target.closest('figure'); if (f) { drag = { row: f.dataset.row, i: +f.dataset.i }; e.dataTransfer.effectAllowed = 'move'; } });
+  panel.addEventListener('dragover', e => { if (e.target.closest('.arrRow')) e.preventDefault(); });
+  panel.addEventListener('drop', e => {
+    const r = e.target.closest('.arrRow'); if (!r || !drag) return; e.preventDefault();
+    const f = e.target.closest('figure'); let j = f ? +f.dataset.i : undefined;
+    if (f && drag.row === r.dataset.row && drag.i < j) j -= 0;
+    move(drag.row, drag.i, r.dataset.row, j); drag = null;
+  });
+  const sync = () => { const on = arranging(); document.body.classList.toggle('arranging', on); if (on) renderPanel(); };
+  addEventListener('hashchange', () => { if (!arranging()) { A = { posters: (SC.posters || []).map(p => typeof p === 'string' ? { id: p } : { ...p }), left: [...(SC.left || [])], right: [...(SC.right || [])] }; draw(); } else { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.posters) { A = s; draw(); } } catch {} } sync(); });
+  sync();
+}
+
+/* =================== Pages =================== */
+const page = document.body.dataset.page;
+
+if (page === 'home') {
+  const h = $('.hero');
+  if (D.site?.heroVideo) h.insertAdjacentHTML('afterbegin', `<video src="${esc(D.site.heroVideo)}" autoplay muted loop playsinline poster="${esc(D.site.heroImage || '')}"></video>`), $('.hero img')?.remove();
+  else if (D.site?.heroImage && $('.hero img')) { $('.hero img').src = D.site.heroImage; $('.hero img').alt = D.site.heroAlt || ''; }
+  fill('#statement', `${t(D.site?.statement)}`);
+  fill('#services', (D.services || []).map((s, i) => `<li>${esc(s)}<span>${String(i + 1).padStart(2, '0')}</span></li>`).join(''));
+  vitrine();
+  fill('#homeWorks', projects.filter(p => p.featured).slice(0, 4).map(workTile).join(''));
+  const fs = (D.films || []).filter(f => f.featured);
+  fill('#homeFilm', (fs[0] ? filmFeature(fs[0]) : '') + `<div class="films">${fs.slice(1, 3).map(filmCard).join('')}</div>`);
+  const b = (D.backstage || [])[0];
+  if (b) fill('#homeBackstage', `<a href="backstage.html" class="bsItem rv" style="--r:${b.w || 3}/${b.h || 2};display:grid"><div class="frame" style="cursor:pointer">${b.kind === 'photo' ? img(b, b.title) : ph(16, 9, 'Vidéo')}</div><p class="log"><strong>${t(b.title)}</strong><span>${t(b.artist)}</span><span>${t(b.place)}</span><span>${t(b.date)}</span></p></a>`);
+  fill('#homeDuo', (D.members || []).map(memberCard).join(''));
+}
+
+if (page === 'photography') {
+  const idx = $('#index'), proj = $('#project');
+  let filter = 'All';
+  const types = ['All', ...new Set(projects.map(p => p.type).filter(Boolean))];
+  let sort = 'date';
+  const renderIndex = () => {
+    let list = projects.filter(p => filter === 'All' || p.type === filter);
+    if (sort === 'artist') list = [...list].sort((a, b) => plain(a.artist).localeCompare(plain(b.artist)));
+    $('#filters').innerHTML = types.map(x => `<button class="chip" data-f="${esc(x)}" aria-pressed="${x === filter}">${x === 'All' ? 'All projects' : esc(x)}</button>`).join('')
+      + `<span class="sep" aria-hidden="true"></span><button class="chip" data-s="date" aria-pressed="${sort === 'date'}">Latest</button><button class="chip" data-s="artist" aria-pressed="${sort === 'artist'}">By artist</button>`;
+    fill('#works', list.map(workTile).join('') || '<p class="label">No project in this category yet.</p>');
+  };
+  $('#filters').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    if (b.dataset.f) filter = b.dataset.f; if (b.dataset.s) sort = b.dataset.s; renderIndex();
+  });
+  const route = () => {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    const i = projects.findIndex(p => p.slug === slug);
+    if (i < 0) { idx.hidden = false; proj.hidden = true; document.title = 'Photography — Live · Lūm'; renderIndex(); return; }
+    const p = projects[i], nx = projects[(i + 1) % projects.length];
+    idx.hidden = true; proj.hidden = false;
+    document.title = `${plain(p.artist)} — ${plain(p.event)} · Lūm`;
+    const caps = p.photos.map((ph, k) => ({ ...ph, cap: ph.caption || `${p.artist} — ${p.event}, ${p.venue}, ${p.city} · ${p.date}`, alt: ph.alt || `${plain(p.artist)}, ${plain(p.event)}, photo ${k + 1}` }));
+    proj.innerHTML = `<div class="wrap"><header class="projHead">
+        <div><a class="back" href="photography.html#all">← All projects</a><h1 class="rv">${t(p.artist)}</h1><p class="ev rv">${t(p.event)}</p></div>
+        <dl class="facts rv"><div><dt>Venue</dt><dd>${t(p.venue)}</dd></div><div><dt>City</dt><dd>${t(p.city)}</dd></div><div><dt>Date</dt><dd>${t(p.date)}</dd></div><div><dt>Photos</dt><dd>${p.photos.length}</dd></div></dl>
+      </header><div class="jg" id="jg"></div>
+      ${projects.length > 1 ? `<a class="nextProj" href="photography.html#${esc(nx.slug)}"><span class="label">Next project</span><h2>${t(nx.artist)} →</h2></a>` : ''}</div>`;
+    settle(proj);
+    justified($('#jg'), caps, i2 => openLB(caps, i2));
+    scrollTo({ top: 0, behavior: 'instant' });
+  };
+  addEventListener('hashchange', route); route();
+}
+
+if (page === 'film') {
+  const fs = D.films || [];
+  fill('#filmList', (fs[0] ? filmFeature(fs[0]) : '') + `<div class="films">${fs.slice(1).map(filmCard).join('')}</div>`);
+}
+
+if (page === 'backstage') {
+  const items = D.backstage || [];
+  const photos = items.map((b, i) => ({ ...b, i })).filter(b => b.kind === 'photo');
+  const list = photos.map(b => ({ ...b, cap: `${b.title} — ${b.artist}, ${b.place} · ${b.date}` }));
+  fill('#bsList', items.map((b, i) => `<article class="bsItem rv" style="--r:${b.kind === 'video' ? '16/9' : `${b.w || 3}/${b.h || 2}`}">
+      ${b.kind === 'video' ? player(b) : `<button class="frame" data-p="${photos.findIndex(p => p.i === i)}" aria-label="Agrandir">${img(b, b.title)}</button>`}
+      <p class="log"><strong>${t(b.title)}</strong><span>${t(b.artist)}</span><span>${t(b.place)}</span><span>${t(b.date)}</span></p></article>`).join(''));
+  $('#bsList').addEventListener('click', e => { const f = e.target.closest('[data-p]'); if (f) openLB(list, +f.dataset.p); });
+}
+
+if (page === 'about') {
+  fill('#statement', t(D.site?.statement));
+  fill('#aboutDuo', (D.members || []).map(memberCard).join(''));
+  fill('#services', (D.services || []).map((s, i) => `<li>${esc(s)}<span>${String(i + 1).padStart(2, '0')}</span></li>`).join(''));
+}
+
+if (page === 'contact') {
+  const card = (title, mail, ig, igH, sub) => `<div class="card rv"><span class="label">${esc(sub)}</span><h3>${t(title)}</h3>
+    <p class="mail">${mailLink(mail)}</p>
+    <div class="row2">${mail && !isTodo(mail) ? `<button data-copy="${esc(mail)}">Copy address</button>` : ''}${igLink(ig, igH)}</div></div>`;
+  const ms = D.members || [];
+  fill('#cards', card('Lūm', D.site?.email || '[Adresse générale à venir]', D.site?.instagram, '', 'Studio')
+    + ms.map(m => card(m.name, m.email, m.instagram, m.instagramHandle, m.role)).join(''));
+}
+
+settle(document);
+}

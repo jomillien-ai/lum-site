@@ -1,0 +1,271 @@
+/* =====================================================================
+   LŪM — CONTENU DU SITE
+   ---------------------------------------------------------------------
+   C'est le SEUL fichier à modifier pour mettre le site à jour :
+   textes, membres, coordonnées, projets photo, films, backstage.
+
+   Règles simples :
+   • Tout texte entre [crochets] est un EMPLACEMENT À REMPLIR.
+     Sur le site il apparaît souligné en pointillés pour être repéré.
+   • Une photo sans "src" s'affiche comme un cadre vide « à remplacer »,
+     au format indiqué par w et h (ex. w:2, h:3 = vertical).
+   • Photos : elles sont dans la PHOTOTHÈQUE (library) plus bas, chacune
+     avec un numéro. Pour en ajouter une : exporter en JPEG (voir README),
+     la nommer NUMÉRO-l.jpg (2200 px) et NUMÉRO-m.jpg (1100 px), la mettre
+     dans assets/photos/, puis ajouter sa ligne dans library.
+   • Pour DÉPLACER une photo : changer l'ordre des numéros dans les listes.
+   • Vidéos : "provider" = "vimeo" ou "youtube", "id" = l'identifiant
+     de la vidéo (la fin de l'adresse). Sans id → cadre « à venir ».
+   • "slug" = nom court de la page du projet, en minuscules, sans
+     accent ni espace (ex. "artiste-olympia-2026").
+   ===================================================================== */
+
+window.LUM = {
+
+  /* ---------- Identité ---------- */
+  site: {
+    name: "Lūm",
+    signature: "Photography, Film & Live Music.",
+    intro: "A photographer and a filmmaker. One stage, two ways of seeing it.",
+    statement:
+      "Lūm is a creative duo working where music meets image: live photography, concert films and backstage stories for artists, labels and productions.",
+    // Adresse générale de Lūm (laisser vide "" tant qu'elle n'existe pas)
+    email: "",
+    instagram: "",            // ex. "https://instagram.com/lum.studio"
+    city: "[Ville]",
+    // Image d'ouverture de l'accueil. heroVideo (mp4, muet, en boucle) est facultatif.
+    heroImage: "assets/img/hero/lum-duo.jpg",
+    heroVideo: "",
+    heroAlt: "The two members of Lūm back to back, one holding a photo camera, the other a camera on a gimbal"
+  },
+
+  /* ---------- Les deux membres ---------- */
+  members: [
+    {
+      name: "[Prénom Nom]",
+      role: "Photography",
+      portrait: "assets/img/about/membre-photographie.jpg",
+      bio: "[Courte présentation : votre parcours, votre regard, les artistes ou scènes qui vous attirent. Deux ou trois phrases.]",
+      instagram: "",          // ex. "https://instagram.com/votrecompte"
+      instagramHandle: "[@instagram]",
+      email: "[email@domaine.com]"
+    },
+    {
+      name: "[Prénom Nom]",
+      role: "Videography",
+      portrait: "assets/img/about/membre-video.jpg",
+      bio: "[Courte présentation : votre parcours, votre façon de filmer le live, vos outils. Deux ou trois phrases.]",
+      instagram: "",
+      instagramHandle: "[@instagram]",
+      email: "[email@domaine.com]"
+    }
+  ],
+
+  /* Ce que fait Lūm (affiché sur About et l'accueil) */
+  services: [
+    "Live photography",
+    "Concert & festival films",
+    "Live sessions",
+    "Backstage documentary",
+    "Artist portraits",
+    "Tour content"
+  ],
+
+  /* ---------- PHOTOTHÈQUE ----------
+     Toutes les photos du site, rangées par numéro.
+     Fichiers : assets/photos/NUMÉRO-m.jpg (grille) et NUMÉRO-l.jpg (plein écran).
+     Ailleurs dans ce fichier, on cite une photo par son numéro, ex. "09".
+     Le commentaire en fin de ligne = nom du fichier d'origine. */
+  library: {
+    "00": { w: 2200, h: 1724 },   // 1f6b6aba-1.BROKENBACK.jpeg
+    "01": { w: 1622, h: 2028 },   // 8894e919-A7407386-Editt.png
+    "02": { w: 2200, h: 1523 },   // 93553716-2.BROKENBACK.jpeg
+    "03": { w: 1376, h: 1720 },   // 9e225399-Screenshot_2026-12-15_at_16-37-29_Instagram.png
+    "04": { w: 1718, h: 2200 },   // d1ff4443-1.2.Pe_pite.jpg
+    "05": { w: 1724, h: 2157 },   // e9f51f48-_ze_ezlmf_e.png
+    "06": { w: 2200, h: 1620 },   // fc48ad12-1.2.FRE_RESGODARD.jpg
+    "07": { w: 1513, h: 2121 },   // 2.godard_rem.png
+    "08": { w: 1467, h: 2200 },   // 6.png
+    "09": { w: 1467, h: 2200 },   // A7400209-Edit.png
+    "10": { w: 1760, h: 2200 },   // A7400471-Enhanced-NR-Edit.png
+    "11": { w: 1760, h: 2200 },   // A7408781-Enhanced-NR-Edit.png
+    "12": { w: 2200, h: 1928 },   // BROKEN.png
+    "13": { w: 1652, h: 2066 },   // Calque 0 copie 5@1x_1-1.png
+    "14": { w: 1620, h: 2200 },   // FRÈRES.GODARD.jpg
+    "15": { w: 1376, h: 1720 },   // Screenshot 2026-12-15 at 16-37-47 Instagram.png
+    "16": { w: 1484, h: 1484 },   // Screenshot 2026-12-15 at 18-13-02 Instagram.png
+    "17": { w: 2200, h: 1822 },   // Teinte_Saturation 1 copie.png
+    "18": { w: 2200, h: 1467 },   // ZAZ.O@godard_rem.jpg
+    "19": { w: 1954, h: 2200 },   // aupinard18.png
+    "20": { w: 1902, h: 2200 },   // aupinard4.png
+    "21": { w: 1706, h: 2136 },   // ejfpz.png
+    "22": { w: 1672, h: 2144 },   // fatoujoferfr copie.jpg
+    "23": { w: 1571, h: 2200 },   // gsfgsfg.png
+    "24": { w: 1467, h: 2200 },   // ikbj;.png
+    "25": { w: 1650, h: 2200 },   // new.png
+    "26": { w: 1759, h: 2200 },   // npkmllll.png
+    "27": { w: 1760, h: 2200 },   // sdfsdfsd.png
+    "28": { w: 1827, h: 1714 },   // toooopaupinard.png
+    "29": { w: 1290, h: 1720 },   // zaz affiche .png
+    "30": { w: 1698, h: 2200 },   // zaz.png
+    "31": { w: 1803, h: 2200 },   // zazzrez.png
+    "32": { w: 1665, h: 2200 },   // zesfr.png
+  },
+
+  /* ---------- VITRINE (accueil) ----------
+     Les affiches défilent au centre, les photos sont autour.
+     L'ORDRE DES LISTES = L'ORDRE À L'ÉCRAN : déplacez simplement les numéros.
+     Astuce : sur l'accueil, le bouton « Arranger » permet de les glisser-déposer
+     puis de copier la nouvelle liste ici. */
+  showcase: {
+    title: "Selected work",
+    posters: [
+      { id: "03", artist: "ZAZ", caption: "Arena Tour 2026" },
+      { id: "30", artist: "ZAZ", caption: "Tournée des Zéniths" },
+      { id: "29", artist: "ZAZ", caption: "Festivals 2026" },
+      { id: "15", artist: "ZAZ", caption: "Arenas Tour · Soutien associatif" },
+      { id: "31", artist: "ZAZ", caption: "[Titre de l'affiche]" },
+      { id: "16", artist: "ZAZ", caption: "Organique Tour · España" }
+    ],
+    left:  ["09", "22", "14", "28", "05", "20"],
+    right: ["10", "27", "12", "25", "23", "32"]
+  },
+
+  /* ---------- PHOTOGRAPHY — LIVE ----------
+     Chaque projet = une page. "featured: true" = affiché sur l'accueil.
+     "photos" = liste de numéros de la photothèque, dans l'ordre voulu.
+     Les noms entre [crochets] sont à confirmer : je les ai déduits des noms de fichiers. */
+  photoProjects: [
+    {
+      slug: "zaz",
+      artist: "ZAZ",
+      event: "[Nom de la tournée]",
+      venue: "[Salle]", city: "[Ville]", date: "[Mois Année]",
+      type: "Tour", featured: true, cover: 1,
+      photos: ["18", "30", "31"]
+    },
+    {
+      slug: "broken-back",
+      artist: "[Broken Back]",
+      event: "[Nom du concert]",
+      venue: "[Salle]", city: "[Ville]", date: "[Mois Année]",
+      type: "Concert", featured: true, cover: 0,
+      photos: ["00", "12", "02"]
+    },
+    {
+      slug: "freres-godard",
+      artist: "[Frères Godard]",
+      event: "[Nom du concert]",
+      venue: "[Salle]", city: "[Ville]", date: "[Mois Année]",
+      type: "Concert", featured: true, cover: 1,
+      photos: ["06", "14"]
+    },
+    {
+      slug: "au-pinard",
+      artist: "[Nom de l'artiste]",
+      event: "[Au Pinard]",
+      venue: "[Lieu]", city: "[Ville]", date: "[Mois Année]",
+      type: "Festival", featured: true, cover: 0,
+      photos: ["28", "20", "19"]
+    },
+    {
+      slug: "pepite",
+      artist: "[Pépite]",
+      event: "[Nom du concert]",
+      venue: "[Salle]", city: "[Ville]", date: "[Mois Année]",
+      type: "Concert", featured: false, cover: 0,
+      photos: ["04"]
+    },
+    {
+      slug: "selection",
+      artist: "Live selection",
+      event: "[Photos à classer par artiste]",
+      venue: "[Divers]", city: "[Divers]", date: "[Années]",
+      type: "Selection", featured: false, cover: 2,
+      photos: ["09", "22", "10", "27", "25", "23", "05", "32", "01", "11", "13", "21", "24", "26", "08", "17", "07"]
+    }
+  ],
+
+  /* ---------- FILM — LIVE & CONCERTS ----------
+     provider : "vimeo" ou "youtube" ; id : identifiant de la vidéo.
+     poster : image d'aperçu (facultatif, sinon cadre vide). */
+  films: [
+    {
+      title: "[Titre du film]",
+      artist: "[Nom de l'artiste]",
+      venue: "[Lieu]",
+      date: "[Mois Année]",
+      type: "Concert film",
+      provider: "vimeo", id: "", poster: "",
+      featured: true
+    },
+    {
+      title: "[Titre du film]",
+      artist: "[Nom de l'artiste]",
+      venue: "[Lieu]",
+      date: "[Mois Année]",
+      type: "Aftermovie",
+      provider: "youtube", id: "", poster: "",
+      featured: true
+    },
+    {
+      title: "[Titre du film]",
+      artist: "[Nom de l'artiste]",
+      venue: "[Lieu]",
+      date: "[Mois Année]",
+      type: "Live session",
+      provider: "vimeo", id: "", poster: "",
+      featured: true
+    },
+    {
+      title: "[Titre du film]",
+      artist: "[Nom de l'artiste]",
+      venue: "[Lieu]",
+      date: "[Mois Année]",
+      type: "Teaser",
+      provider: "youtube", id: "", poster: "",
+      featured: false
+    }
+  ],
+
+  /* ---------- BACKSTAGE ----------
+     kind : "photo" ou "video". Pour une vidéo : provider + id comme pour les films. */
+  backstage: [
+    {
+      kind: "photo",
+      src: "assets/img/backstage/backstage-01.jpg", w: 3, h: 2,
+      title: "[Avant l'entrée en scène]",
+      artist: "[Nom de l'artiste]",
+      place: "[Salle, Ville]",
+      date: "[Mois Année]"
+    },
+    {
+      kind: "video", provider: "vimeo", id: "", poster: "",
+      title: "[Répétitions]",
+      artist: "[Nom de l'artiste]",
+      place: "[Lieu]",
+      date: "[Mois Année]"
+    },
+    {
+      kind: "photo", src: "", w: 2, h: 3,
+      title: "[Loges]",
+      artist: "[Nom de l'artiste]",
+      place: "[Lieu]",
+      date: "[Mois Année]"
+    },
+    {
+      kind: "photo", src: "", w: 3, h: 2,
+      title: "[Balance son]",
+      artist: "[Nom de l'artiste]",
+      place: "[Lieu]",
+      date: "[Mois Année]"
+    },
+    {
+      kind: "video", provider: "youtube", id: "", poster: "",
+      title: "[Sur la route]",
+      artist: "[Nom de l'artiste]",
+      place: "[Lieu]",
+      date: "[Mois Année]"
+    }
+  ]
+};
