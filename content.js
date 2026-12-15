@@ -132,21 +132,21 @@ window.LUM = {
     "03": { w: 1376, h: 1720 },   // 9e225399-Screenshot_2026-12-15_at_16-37-29_Instagram.png
     "04": { w: 1718, h: 2200, artist: "Pépite", venue: "Festival Transatlantique, Saintes" },   // d1ff4443-1.2.Pe_pite.jpg
     "05": { w: 1724, h: 2157, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // e9f51f48-_ze_ezlmf_e.png
-    "06": { w: 2200, h: 1620 },   // fc48ad12-1.2.FRE_RESGODARD.jpg
+    "06": { w: 2200, h: 1620, artist: "James Baker", venue: "Festival Transatlantique, Saintes" },   // fc48ad12-1.2.FRE_RESGODARD.jpg
     "07": { w: 1513, h: 2121 },   // 2.godard_rem.png
     "08": { w: 1467, h: 2200, artist: "ZAZ", venue: "L'Olympia, Paris" },   // 6.png
     "09": { w: 1467, h: 2200, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // A7400209-Edit.png
     "10": { w: 1760, h: 2200, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // A7400471-Enhanced-NR-Edit.png
     "11": { w: 1760, h: 2200, artist: "EsDeeKid", venue: "L'Olympia, Paris" },   // A7408781-Enhanced-NR-Edit.png
     "12": { w: 2200, h: 1928, artist: "Broken Back", venue: "La Nef, Angoulême" },   // BROKEN.png
-    "13": { w: 1652, h: 2066 },   // Calque 0 copie 5@1x_1-1.png
+    "13": { w: 1652, h: 2066, artist: "EsDeeKid", venue: "L'Olympia, Paris" },   // Calque 0 copie 5@1x_1-1.png
     "14": { w: 1620, h: 2200, artist: "Julien Granel", venue: "Festival Transatlantique, Saintes" },   // FRÈRES.GODARD.jpg
     "15": { w: 1376, h: 1720 },   // Screenshot 2026-12-15 at 16-37-47 Instagram.png
     "16": { w: 1484, h: 1484 },   // Screenshot 2026-12-15 at 18-13-02 Instagram.png
     "17": { w: 2200, h: 1822, artist: "Favé", venue: "La Cigale, Paris" },   // Teinte_Saturation 1 copie.png
     "18": { w: 2200, h: 1467 },   // ZAZ.O@godard_rem.jpg
     "19": { w: 1954, h: 2200, artist: "Aupinard", venue: "Salle Pleyel, Paris" },   // aupinard18.png
-    "20": { w: 1902, h: 2200 },   // aupinard4.png
+    "20": { w: 1902, h: 2200, artist: "Aupinard", venue: "Salle Pleyel, Paris" },   // aupinard4.png
     "21": { w: 1706, h: 2136, artist: "EsDeeKid", venue: "L'Olympia, Paris" },   // ejfpz.png
     "22": { w: 1672, h: 2144, artist: "Fatoumata Diawara", venue: "L'Olympia, Paris" },   // fatoujoferfr copie.jpg
     "23": { w: 1571, h: 2200, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // gsfgsfg.png
@@ -158,7 +158,7 @@ window.LUM = {
     "29": { w: 1290, h: 1720 },   // zaz affiche .png
     "30": { w: 1698, h: 2200 },   // zaz.png
     "31": { w: 1803, h: 2200 },   // zazzrez.png
-    "32": { w: 1665, h: 2200 },   // zesfr.png
+    "32": { w: 1665, h: 2200, artist: "Favé", venue: "La Cigale, Paris" },   // zesfr.png
   },
 
   /* ---------- VITRINE (accueil) ----------
@@ -204,7 +204,7 @@ window.LUM = {
          "three" (3)       trois verticales moyennes
          "four" (4)        quatre verticales
          "wides-big" (3)   deux paysages l'un sur l'autre + une grande verticale */
-  artists: ["Pierre de Maere", "Fatoumata Diawara", "ZAZ", "Favé", "Aupinard", "EsDeeKid", "Broken Back", "Pépite", "Julien Granel"],
+  artists: ["Pierre de Maere", "Fatoumata Diawara", "ZAZ", "Favé", "Aupinard", "EsDeeKid", "Broken Back", "Pépite", "Julien Granel", "James Baker"],
   palette: [
     { layout: "big-left",    photos: ["10", "27", "19", "23", "25"] },   // bleus
     { layout: "wide-center", photos: ["04", "17", "24"] },
