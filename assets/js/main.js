@@ -78,17 +78,33 @@ const embedURL = f => f.provider === 'instagram'
   : f.provider === 'youtube'
   ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.id)}?autoplay=1&rel=0&modestbranding=1`
   : `https://player.vimeo.com/video/${encodeURIComponent(f.id)}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`;
+/* Tous les films partagent le même cadre 16:9 et le même étalonnage ;
+   la vidéo s'ouvre ensuite dans une fenêtre à son format réel (16:9 ou vertical). */
+const thumbOf = f => f.poster || (f.provider === 'youtube' && f.id ? `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/maxresdefault.jpg` : '');
 const player = (f, cls = '') => {
-  const inner = f.id
-    ? `<button class="poster" data-embed="${esc(embedURL(f))}" aria-label="Lire ${esc(plain(f.title))}">${(f.poster || f.provider === 'youtube') ? `<img src="${esc(f.poster || `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/hqdefault.jpg`)}" alt="" loading="lazy" decoding="async" class="ok" onerror="this.remove()">` : ''}<div class="ph" style="position:absolute;inset:0;z-index:-1"></div><span class="play"></span></button>`
-    : `${ph(16, 9, 'Vidéo')}<span class="note">Vimeo ou YouTube · ajouter l'identifiant dans content.js</span>`;
-  return `<div class="player ${cls}${f.provider === 'instagram' ? ' ig' : ''}">${inner}</div>`;
+  if (!f.id) return `<div class="player ${cls}">${ph(16, 9, 'Vidéo')}<span class="note">Vimeo, YouTube ou Instagram · ajouter l'identifiant dans content.js</span></div>`;
+  const th = thumbOf(f), vert = f.provider === 'instagram';
+  return `<div class="player ${cls}"><button class="poster" data-embed="${esc(embedURL(f))}" data-vert="${vert ? 1 : ''}" aria-label="Lire ${esc(plain(f.title))}">
+    ${th ? `<img src="${esc(th)}" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.r&&this.src.includes('maxresdefault')){this.dataset.r=1;this.src=this.src.replace('maxresdefault','hqdefault')}else this.remove()">` : ''}
+    <span class="pcard"><span class="macron"></span><span>${esc(f.provider === 'instagram' ? 'Instagram' : f.provider === 'vimeo' ? 'Vimeo' : 'YouTube')}</span></span>
+    <span class="play"></span><span class="ptype">${t(f.type || '')}</span></button></div>`;
 };
+const vm = document.createElement('div');
+vm.className = 'vm'; vm.setAttribute('role', 'dialog'); vm.setAttribute('aria-modal', 'true'); vm.setAttribute('aria-label', 'Lecteur vidéo');
+vm.innerHTML = '<div class="bar"><span></span><button class="close">Close ✕</button></div><div class="vbox"></div>';
+document.body.append(vm);
+let vmFrom = null;
+const closeVM = () => { vm.classList.remove('open'); $('.vbox', vm).innerHTML = ''; document.documentElement.style.overflow = ''; vmFrom?.focus?.(); };
+$('.close', vm).onclick = closeVM;
+vm.addEventListener('click', e => { if (e.target === vm) closeVM(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && vm.classList.contains('open')) closeVM(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-embed]'); if (!b) return;
-  const f = document.createElement('iframe');
-  f.src = b.dataset.embed; f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true; f.title = b.getAttribute('aria-label') || 'Vidéo';
-  b.replaceWith(f);
+  vmFrom = b;
+  const box = $('.vbox', vm); box.className = 'vbox' + (b.dataset.vert ? ' vert' : '');
+  box.innerHTML = `<iframe src="${esc(b.dataset.embed)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${esc(b.getAttribute('aria-label') || 'Vidéo')}"></iframe>`;
+  $('.bar span', vm).textContent = (b.getAttribute('aria-label') || '').replace(/^Lire /, '');
+  vm.classList.add('open'); document.documentElement.style.overflow = 'hidden'; $('.close', vm).focus();
 });
 
 /* ---------- Grille justifiée (ratios d'origine, rangées alignées) ---------- */
@@ -163,8 +179,8 @@ const workTile = (pr, i) => {
     <div class="frame">${img(c, `${pr.artist} — ${pr.event}`)}</div>
     <div class="meta"><div><h3>${t(pr.artist)}</h3><p class="sub">${t(pr.event)}</p></div><span class="label">${t(pr.city)}<br>${t(pr.date)}</span></div></a>`;
 };
-const filmCard = f => `<article class="film rv">${player(f)}<h3>${t(f.title)}</h3><div class="sub"><span>${t(f.artist)}</span><span>${t(f.venue)}</span><span>${t(f.date)}</span><span>${esc(f.type)}</span></div></article>`;
-const filmFeature = f => `<article class="filmFeature rv">${player(f, 'scope')}<div class="filmMeta"><h3>${t(f.title)}</h3><dl><dt>Artist</dt><dd>${t(f.artist)}</dd></dl><dl><dt>Venue · Date</dt><dd>${t(f.venue)} · ${t(f.date)}</dd></dl><dl><dt>Type</dt><dd>${esc(f.type)}</dd></dl></div></article>`;
+const filmCard = f => `<article class="film rv">${player(f)}<h3>${t(f.title)}</h3><div class="sub"><span>${t(f.artist)}</span><span>${t(f.venue)}</span><span>${t(f.date)}</span><span>${t(f.type)}</span></div></article>`;
+const filmFeature = f => `<article class="filmFeature rv">${player(f, 'scope')}<div class="filmMeta"><h3>${t(f.title)}</h3><dl><dt>Artist</dt><dd>${t(f.artist)}</dd></dl><dl><dt>Venue · Date</dt><dd>${t(f.venue)} · ${t(f.date)}</dd></dl><dl><dt>Type</dt><dd>${t(f.type)}</dd></dl></div></article>`;
 const mailLink = m => isTodo(m) || !m ? `<span>${t(m || '[email]')}</span>` : `<a href="mailto:${esc(m)}">${esc(m)}</a>`;
 const igLink = (url, handle) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">Instagram ${t(handle || '')}</a>` : `<span>Instagram ${t(handle || '[@instagram]')}</span>`;
 const memberCard = m => `<article class="member rv"><div class="frame">${img({ src: m.portrait, w: 800, h: 1000 }, `${plain(m.name)}, ${m.role}`)}</div>

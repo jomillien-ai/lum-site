@@ -232,6 +232,16 @@ window.LUM = {
       venue: "[Lieu]",
       date: "[Mois Année]",
       type: "[Type de réalisation]",
+      provider: "youtube", id: "nXzpQeiN0h4", poster: "",
+      featured: false
+    }
+  ,
+    {
+      title: "[Titre de la vidéo]",
+      artist: "[Nom de l'artiste]",
+      venue: "[Lieu]",
+      date: "[Mois Année]",
+      type: "[Type de réalisation]",
       // Instagram : id = la partie après /p/ ou /reel/ dans l'adresse
       provider: "instagram", id: "DX9o_nbMXcX", poster: "",
       featured: false
@@ -252,15 +262,6 @@ window.LUM = {
       date: "[Mois Année]",
       type: "[Type de réalisation]",
       provider: "instagram", id: "DU0bX-wDIgf", poster: "",
-      featured: false
-    },
-    {
-      title: "[Titre de la vidéo]",
-      artist: "[Nom de l'artiste]",
-      venue: "[Lieu]",
-      date: "[Mois Année]",
-      type: "[Type de réalisation]",
-      provider: "youtube", id: "nXzpQeiN0h4", poster: "",
       featured: false
     }
   ],
