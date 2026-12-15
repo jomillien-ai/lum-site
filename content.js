@@ -244,6 +244,15 @@ window.LUM = {
       type: "[Type de réalisation]",
       provider: "instagram", id: "DV_P8cgjMZJ", poster: "",
       featured: false
+    },
+    {
+      title: "[Titre de la vidéo]",
+      artist: "[Nom de l'artiste]",
+      venue: "[Lieu]",
+      date: "[Mois Année]",
+      type: "[Type de réalisation]",
+      provider: "instagram", id: "DU0bX-wDIgf", poster: "",
+      featured: false
     }
   ],
 
