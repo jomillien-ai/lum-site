@@ -397,5 +397,12 @@ if (page === 'contact') {
     + ms.map(m => card(m.name, m.email, m.instagram, m.instagramHandle, m.role)).join(''));
 }
 
+/* Aperçu : variantes de la photo dans le logo (About version B) */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-clipv]'); if (!b) return;
+  $('#clipImg')?.setAttribute('href', `assets/img/hero/lum-duo-clip-${b.dataset.clipv}.jpg`);
+  $$('[data-clipv]').forEach(x => x.toggleAttribute('aria-current', x === b));
+});
+
 settle(document);
 }

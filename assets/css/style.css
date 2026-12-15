@@ -394,3 +394,7 @@ button.frame{display:block;width:100%;padding:0}
 .clipMeta{display:flex;align-items:center;gap:18px;margin-top:clamp(20px,2.4vw,32px)}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.clipTitle{color:var(--creme);-webkit-text-fill-color:var(--creme);background:none}}
 .logoClip{display:block;width:100%;height:auto;overflow:visible}
+.vswitch.vars{bottom:70px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px)}
+.vswitch button{padding:8px 12px;border-radius:999px;color:rgba(244,241,234,.75);font-size:13px}
+.vswitch button[aria-current]{background:var(--creme);color:var(--noir)}
+@media (max-width:600px){.vswitch{width:calc(100vw - 24px);overflow-x:auto;justify-content:flex-start}.vswitch.vars{flex-wrap:nowrap}.vswitch a,.vswitch button,.vswitch span{white-space:nowrap}}
