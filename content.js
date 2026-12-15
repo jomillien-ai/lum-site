@@ -26,9 +26,12 @@ window.LUM = {
   site: {
     name: "Lūm",
     signature: "Photography, Film & Live Music.",
-    intro: "A photographer and a filmmaker. From the stage to the screen.",
-    statement:
-      "Lūm is a photographer and a filmmaker. We grew up on stage, shooting live music, and we take that eye everywhere an image needs directing: films, music videos, portraits and visual stories for artists, labels, brands and productions.",
+    intro: { en: "A photographer and a filmmaker. From the stage to the screen.",
+             fr: "Un photographe et un réalisateur. De la scène à l'écran." },
+    statement: {
+      en: "Lūm is a photographer and a filmmaker. We grew up on stage, shooting live music, and we take that eye everywhere an image needs directing: films, music videos, portraits and visual stories for artists, labels, brands and productions.",
+      fr: "Lūm, c'est un photographe et un réalisateur. On a grandi sur scène, à photographier et filmer la musique live, et on emmène ce regard partout où une image doit être pensée : films, clips, portraits et récits visuels pour des artistes, des labels, des marques et des productions."
+    },
     // Adresse générale de Lūm (laisser vide "" tant qu'elle n'existe pas)
     email: "",
     instagram: "",            // ex. "https://instagram.com/lum.studio"
@@ -39,37 +42,81 @@ window.LUM = {
     heroAlt: "The two members of Lūm back to back, one holding a photo camera, the other a camera on a gimbal"
   },
 
-  /* ---------- Les deux membres ---------- */
+  /* ---------- Les deux membres ----------
+     Textes bilingues : { en: "…", fr: "…" } (le bouton FR / EN du site choisit). */
   members: [
     {
-      name: "[Prénom Nom]",
-      role: "Photography",
+      name: "Rémi Godard",
+      role: { en: "Photographer, filmmaker, editor & colourist", fr: "Photographe, vidéaste, monteur & étalonneur" },
       portrait: "assets/img/about/membre-photographie.jpg",
-      bio: "[Courte présentation : votre parcours, votre regard, les artistes ou scènes qui vous attirent. Deux ou trois phrases.]",
-      instagram: "",          // ex. "https://instagram.com/votrecompte"
-      instagramHandle: "[@instagram]",
-      email: "[email@domaine.com]"
+      bio: {
+        en: "A photographer, filmmaker, editor and colourist with many sides: sport, nature and concerts.",
+        fr: "Photographe, vidéaste, monteur et étalonneur aux multiples facettes : le sport, la nature et les concerts."
+      },
+      instagram: "https://www.instagram.com/godard_rem/",
+      instagramHandle: "@godard_rem",
+      email: "godardrem@gmail.com"
     },
     {
-      name: "[Prénom Nom]",
-      role: "Videography",
+      name: "Jonathan Millien",
+      role: { en: "Camera operator & director", fr: "Cadreur & réalisateur" },
       portrait: "assets/img/about/membre-video.jpg",
-      bio: "[Courte présentation : votre parcours, votre façon de filmer le live, vos outils. Deux ou trois phrases.]",
-      instagram: "",
-      instagramHandle: "[@instagram]",
-      email: "[email@domaine.com]"
+      bio: {
+        en: "Passionate about martial arts and a former high-level athlete. Today I move between camera work, directing and sport.",
+        fr: "Passionné d’arts martiaux, ancien sportif de haut niveau. Aujourd’hui, j’alterne entre cadrage, réalisation et sport."
+      },
+      instagram: "https://www.instagram.com/through_the_alphalens/",
+      instagramHandle: "@through_the_alphalens",
+      email: "jo.millien@gmail.com"
     }
   ],
 
-  /* Ce que fait Lūm (affiché sur About et l'accueil) */
+  /* Ce que fait Lūm (liste courte affichée sur About et l'accueil) */
   services: [
-    "Live photography & concert films",
-    "Music videos & live sessions",
-    "Short films & directing",
-    "Documentary & backstage",
-    "Portraits & artist imagery",
-    "Brand & editorial content"
+    { en: "Live photography & concert films", fr: "Photo live & films de concert" },
+    { en: "Music videos & live sessions", fr: "Clips & live sessions" },
+    { en: "Short films & directing", fr: "Courts métrages & réalisation" },
+    { en: "Documentary & backstage", fr: "Documentaire & coulisses" },
+    { en: "Portraits & artist imagery", fr: "Portraits & images d'artistes" },
+    { en: "Brand & editorial content", fr: "Contenus de marque & éditoriaux" }
   ],
+
+  /* ---------- PAGE « SERVICES » (Nos services) ----------
+     3 cartes. Pour chacune : title (grand titre, en anglais), tags (petites
+     étiquettes), text (description FR / EN), image : numéro de la photothèque
+     ou chemin d'une image. On peut ajouter ou retirer une carte. */
+  serviceCards: {
+    title: { en: "Our services", fr: "Nos services" },
+    cards: [
+      {
+        title: "Photography",
+        tags: [{ en: "Live", fr: "Live" }, { en: "Portraits", fr: "Portraits" }],
+        text: {
+          en: "Concerts, tours and artist portraits: images that carry the light and the energy of the stage.",
+          fr: "Concerts, tournées et portraits d'artistes : des images qui gardent la lumière et l'énergie de la scène."
+        },
+        image: "27"
+      },
+      {
+        title: "Film & Direction",
+        tags: [{ en: "Shooting", fr: "Tournage" }, { en: "Music videos", fr: "Clips" }],
+        text: {
+          en: "Concert films, music videos, live sessions and short films, from the idea to the shoot.",
+          fr: "Films de concert, clips, live sessions et courts métrages, de l'idée au tournage."
+        },
+        image: "assets/img/backstage/backstage-01.jpg"
+      },
+      {
+        title: "Post-production",
+        tags: [{ en: "Editing", fr: "Montage" }, { en: "Colour grading", fr: "Étalonnage" }],
+        text: {
+          en: "Editing and colour grading in-house, for a consistent look from the first frame to the last.",
+          fr: "Montage et étalonnage faits par nous, pour une image cohérente de la première à la dernière seconde."
+        },
+        image: "17"
+      }
+    ]
+  },
 
   /* ---------- PHOTOTHÈQUE ----------
      Toutes les photos du site, rangées par numéro.

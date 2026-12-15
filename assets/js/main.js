@@ -4,6 +4,22 @@
    ===================================================================== */
 {
 const D = window.LUM || {};
+/* ---------- Langue : FR / EN ----------
+   Choix mémorisé ; sinon langue du navigateur. Les textes { en, fr } de content.js
+   sont remplacés par la bonne langue ; les textes fixes des pages portent data-fr. */
+const LANG = (() => { try { const s = localStorage.getItem('lum-lang'); if (s === 'fr' || s === 'en') return s; } catch {} return /^fr/i.test(navigator.language || '') ? 'fr' : 'en'; })();
+const FR = LANG === 'fr';
+const loc = v => Array.isArray(v) ? v.map(loc) : v && typeof v === 'object' ? (('en' in v || 'fr' in v) && Object.keys(v).every(k => k === 'en' || k === 'fr') ? (v[LANG] ?? v.en ?? v.fr) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, loc(x)]))) : v;
+Object.keys(D).forEach(k => D[k] = loc(D[k]));
+const UI = FR ? { open: 'Ouvrir sur', copy: "Copier l'adresse", copied: 'Adresse copiée', close: 'Fermer ✕', artist: 'Artiste', venue: 'Lieu · Date', type: 'Type' }
+              : { open: 'Open on', copy: 'Copy address', copied: 'Address copied', close: 'Close ✕', artist: 'Artist', venue: 'Venue · Date', type: 'Type' };
+document.documentElement.lang = LANG;
+if (FR) document.querySelectorAll('[data-fr]').forEach(el => el.innerHTML = el.dataset.fr);
+document.querySelectorAll('[data-lang]').forEach(b => {
+  b.innerHTML = `<span${FR ? '' : ' aria-current="true"'}>EN</span><span${FR ? ' aria-current="true"' : ''}>FR</span>`;
+  b.setAttribute('aria-label', FR ? 'Switch to English' : 'Passer en français');
+  b.addEventListener('click', () => { try { localStorage.setItem('lum-lang', FR ? 'en' : 'fr'); } catch {} location.reload(); });
+});
 /* Une photo peut être citée par son numéro de photothèque ("09") */
 const LIB = D.library || {};
 const pic = r => typeof r === 'string'
@@ -106,7 +122,7 @@ document.addEventListener('click', e => {
   const box = $('.vbox', vm); box.className = 'vbox' + (b.dataset.vert ? ' vert' : '');
   box.innerHTML = `<iframe src="${esc(b.dataset.embed)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${esc(b.getAttribute('aria-label') || 'Vidéo')}"></iframe>`;
   $('.bar span', vm).textContent = (b.getAttribute('aria-label') || '').replace(/^Lire /, '');
-  const ext = $('.ext', vm); ext.href = b.dataset.page; ext.textContent = `Open on ${b.dataset.src} ↗`;
+  const ext = $('.ext', vm); ext.href = b.dataset.page; ext.textContent = `${UI.open} ${b.dataset.src} ↗`;
   vm.classList.add('open'); document.documentElement.style.overflow = 'hidden'; $('.close', vm).focus();
 });
 
@@ -146,7 +162,7 @@ async function justified(box, photos, onOpen) {
 /* ---------- Lightbox ---------- */
 const lb = document.createElement('div');
 lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Visionneuse');
-lb.innerHTML = `<div class="bar"><span class="count"></span><button class="close">Close ✕</button></div><div class="stage"><button class="nav2 prev" aria-label="Précédente">←</button><div class="pic"></div><button class="nav2 next" aria-label="Suivante">→</button></div><div class="cap"></div>`;
+lb.innerHTML = `<div class="bar"><span class="count"></span><button class="close">${UI.close}</button></div><div class="stage"><button class="nav2 prev" aria-label="Précédente">←</button><div class="pic"></div><button class="nav2 next" aria-label="Suivante">→</button></div><div class="cap"></div>`;
 document.body.append(lb);
 let L = { list: [], i: 0, from: null };
 const show = i => {
@@ -183,7 +199,7 @@ const workTile = (pr, i) => {
     <div class="meta"><div><h3>${t(pr.artist)}</h3><p class="sub">${t(pr.event)}</p></div><span class="label">${t(pr.city)}<br>${t(pr.date)}</span></div></a>`;
 };
 const filmCard = f => `<article class="film rv">${player(f)}<h3>${t(f.title)}</h3><div class="sub"><span>${t(f.artist)}</span><span>${t(f.venue)}</span><span>${t(f.date)}</span><span>${t(f.type)}</span></div></article>`;
-const filmFeature = f => `<article class="filmFeature rv">${player(f, 'scope')}<div class="filmMeta"><h3>${t(f.title)}</h3><dl><dt>Artist</dt><dd>${t(f.artist)}</dd></dl><dl><dt>Venue · Date</dt><dd>${t(f.venue)} · ${t(f.date)}</dd></dl><dl><dt>Type</dt><dd>${t(f.type)}</dd></dl></div></article>`;
+const filmFeature = f => `<article class="filmFeature rv">${player(f, 'scope')}<div class="filmMeta"><h3>${t(f.title)}</h3><dl><dt>${UI.artist}</dt><dd>${t(f.artist)}</dd></dl><dl><dt>${UI.venue}</dt><dd>${t(f.venue)} · ${t(f.date)}</dd></dl><dl><dt>${UI.type}</dt><dd>${t(f.type)}</dd></dl></div></article>`;
 const mailLink = m => isTodo(m) || !m ? `<span>${t(m || '[email]')}</span>` : `<a href="mailto:${esc(m)}">${esc(m)}</a>`;
 const igLink = (url, handle) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">Instagram ${t(handle || '')}</a>` : `<span>Instagram ${t(handle || '[@instagram]')}</span>`;
 const memberCard = m => `<article class="member rv"><div class="frame">${img({ src: m.portrait, w: 800, h: 1000 }, `${plain(m.name)}, ${m.role}`)}</div>
@@ -195,7 +211,7 @@ const fill = (sel, html) => { const el = $(sel); if (el) { el.innerHTML = html; 
 const toast = msg => { let el = $('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); } el.textContent = msg; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); };
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
-  try { await navigator.clipboard.writeText(b.dataset.copy); toast('Adresse copiée'); } catch { toast(b.dataset.copy); }
+  try { await navigator.clipboard.writeText(b.dataset.copy); toast(UI.copied); } catch { toast(b.dataset.copy); }
 });
 // Bouton de contact : écrit à l'adresse générale, sinon à un membre, sinon descend vers les coordonnées
 $$('[data-contact]').forEach(a => { const m = bestEmail(); a.href = m ? `mailto:${m}?subject=${encodeURIComponent('Collaboration — Lūm')}` : 'contact.html#coordonnees'; });
@@ -393,6 +409,16 @@ if (page === 'photography') {
   settle(document);
 }
 
+if (page === 'services') {
+  const SV = D.serviceCards || {};
+  fill('#svTitle', esc(SV.title || 'Our services'));
+  fill('#svCards', (SV.cards || []).map((s, k) => {
+    const im = typeof s.image === 'string' && /^\d+$/.test(s.image) ? pic(s.image) : { src: s.image, w: 4, h: 5 };
+    return `<article class="svc rv" style="--k:${k}"><div class="svcPic">${s.image ? img(im, plain(s.title)) : ph(4, 5)}<span class="glow" aria-hidden="true"></span>
+      <ul class="tags">${(s.tags || []).map(x => `<li>${t(x)}</li>`).join('')}</ul><h2 class="specTitle">${t(s.title)}</h2></div><p>${t(s.text)}</p></article>`;
+  }).join(''));
+}
+
 if (page === 'film') {
   const fs = D.films || [];
   fill('#filmList', (fs[0] ? filmFeature(fs[0]) : '') + `<div class="films">${fs.slice(1).map(filmCard).join('')}</div>`);
@@ -417,7 +443,7 @@ if (page === 'about') {
 if (page === 'contact') {
   const card = (title, mail, ig, igH, sub) => `<div class="card rv"><span class="label">${esc(sub)}</span><h3>${t(title)}</h3>
     <p class="mail">${mailLink(mail)}</p>
-    <div class="row2">${mail && !isTodo(mail) ? `<button data-copy="${esc(mail)}">Copy address</button>` : ''}${igLink(ig, igH)}</div></div>`;
+    <div class="row2">${mail && !isTodo(mail) ? `<button data-copy="${esc(mail)}">${UI.copy}</button>` : ''}${igLink(ig, igH)}</div></div>`;
   const ms = D.members || [];
   fill('#cards', card('Lūm', D.site?.email || '[Adresse générale à venir]', D.site?.instagram, '', 'Studio')
     + ms.map(m => card(m.name, m.email, m.instagram, m.instagramHandle, m.role)).join(''));
