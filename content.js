@@ -135,7 +135,7 @@ window.LUM = {
     "06": { w: 2200, h: 1620 },   // fc48ad12-1.2.FRE_RESGODARD.jpg
     "07": { w: 1513, h: 2121 },   // 2.godard_rem.png
     "08": { w: 1467, h: 2200, artist: "ZAZ", venue: "L'Olympia, Paris" },   // 6.png
-    "09": { w: 1467, h: 2200 },   // A7400209-Edit.png
+    "09": { w: 1467, h: 2200, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // A7400209-Edit.png
     "10": { w: 1760, h: 2200, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // A7400471-Enhanced-NR-Edit.png
     "11": { w: 1760, h: 2200, artist: "EsDeeKid", venue: "L'Olympia, Paris" },   // A7408781-Enhanced-NR-Edit.png
     "12": { w: 2200, h: 1928, artist: "Broken Back", venue: "La Nef, Angoulême" },   // BROKEN.png
@@ -149,7 +149,7 @@ window.LUM = {
     "20": { w: 1902, h: 2200 },   // aupinard4.png
     "21": { w: 1706, h: 2136, artist: "EsDeeKid", venue: "L'Olympia, Paris" },   // ejfpz.png
     "22": { w: 1672, h: 2144, artist: "Fatoumata Diawara", venue: "L'Olympia, Paris" },   // fatoujoferfr copie.jpg
-    "23": { w: 1571, h: 2200 },   // gsfgsfg.png
+    "23": { w: 1571, h: 2200, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // gsfgsfg.png
     "24": { w: 1467, h: 2200, artist: "Fatoumata Diawara", venue: "L'Olympia, Paris" },   // ikbj;.png
     "25": { w: 1650, h: 2200, artist: "Favé", venue: "La Cigale, Paris" },   // new.png
     "26": { w: 1759, h: 2200, artist: "Fatoumata Diawara", venue: "L'Olympia, Paris" },   // npkmllll.png
