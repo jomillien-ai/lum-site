@@ -133,7 +133,7 @@ window.LUM = {
     "04": { w: 1718, h: 2200, artist: "Pépite", venue: "Festival Transatlantique, Saintes" },   // d1ff4443-1.2.Pe_pite.jpg
     "05": { w: 1724, h: 2157, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // e9f51f48-_ze_ezlmf_e.png
     "06": { w: 2200, h: 1620, artist: "James Baker", venue: "Festival Transatlantique, Saintes" },   // fc48ad12-1.2.FRE_RESGODARD.jpg
-    "07": { w: 1513, h: 2121 },   // 2.godard_rem.png
+    "07": { w: 1513, h: 2121, artist: "Amy Gadiaga" },   // 2.godard_rem.png
     "08": { w: 1467, h: 2200, artist: "ZAZ", venue: "L'Olympia, Paris" },   // 6.png
     "09": { w: 1467, h: 2200, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // A7400209-Edit.png
     "10": { w: 1760, h: 2200, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // A7400471-Enhanced-NR-Edit.png
@@ -204,7 +204,7 @@ window.LUM = {
          "three" (3)       trois verticales moyennes
          "four" (4)        quatre verticales
          "wides-big" (3)   deux paysages l'un sur l'autre + une grande verticale */
-  artists: ["Pierre de Maere", "Fatoumata Diawara", "ZAZ", "Favé", "Aupinard", "EsDeeKid", "Broken Back", "Pépite", "Julien Granel", "James Baker"],
+  artists: ["Pierre de Maere", "Fatoumata Diawara", "ZAZ", "Favé", "Aupinard", "EsDeeKid", "Broken Back", "Pépite", "Julien Granel", "James Baker", "Amy Gadiaga"],
   palette: [
     { layout: "big-left",    photos: ["10", "27", "19", "23", "25"] },   // bleus
     { layout: "wide-center", photos: ["04", "17", "24"] },
