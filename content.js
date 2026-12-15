@@ -204,8 +204,8 @@ window.LUM = {
       artist: "[Nom de l'artiste]",
       venue: "[Lieu]",
       date: "[Mois Année]",
-      type: "Aftermovie",
-      provider: "youtube", id: "", poster: "",
+      type: "[Type de réalisation]",
+      provider: "youtube", id: "xO5xqCCmvdY", poster: "",
       featured: true
     },
     {
