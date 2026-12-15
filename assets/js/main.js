@@ -441,12 +441,13 @@ if (page === 'about') {
 }
 
 if (page === 'contact') {
-  const card = (title, mail, ig, igH, sub) => `<div class="card rv"><span class="label">${esc(sub)}</span><h3>${t(title)}</h3>
-    <p class="mail">${mailLink(mail)}</p>
+  const tel = p => p ? `<p class="tel"><a href="tel:${esc(p.replace(/\s/g, '').replace(/^0/, '+33'))}">${esc(p)}</a></p>` : '';
+  const card = (title, mail, ig, igH, sub, phone) => `<div class="card rv"><span class="label">${esc(sub)}</span><h3>${t(title)}</h3>
+    <p class="mail">${mailLink(mail)}</p>${tel(phone)}
     <div class="row2">${mail && !isTodo(mail) ? `<button data-copy="${esc(mail)}">${UI.copy}</button>` : ''}${igLink(ig, igH)}</div></div>`;
   const ms = D.members || [];
   fill('#cards', card('Lūm', D.site?.email || '[Adresse générale à venir]', D.site?.instagram, '', 'Studio')
-    + ms.map(m => card(m.name, m.email, m.instagram, m.instagramHandle, m.role)).join(''));
+    + ms.map(m => card(m.name, m.email, m.instagram, m.instagramHandle, m.role, m.phone)).join(''));
 }
 
 /* Aperçu : variantes de la photo dans le logo (About version B) */

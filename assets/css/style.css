@@ -481,3 +481,8 @@ button.frame{display:block;width:100%;padding:0}
 .svc .tags li{padding:8px 14px;border-radius:999px;background:rgba(244,241,234,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 13px/1 var(--text);color:rgba(244,241,234,.9)}
 .svc h2.specTitle{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;font-size:clamp(30px,3.2vw,46px);line-height:1.02;animation:titleSweep 7s ease-in-out infinite;animation-delay:calc(var(--k) * -2s)}
 .svc p{color:rgba(244,241,234,.75);font-size:clamp(15px,1.15vw,17px);line-height:1.55;max-width:46ch;margin:0}
+
+/* v6 : téléphone */
+.card .tel{font-size:17px;margin-top:-4px}
+.card .tel a{color:rgba(244,241,234,.8)}
+.card .tel a:hover{color:var(--creme)}

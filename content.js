@@ -33,7 +33,7 @@ window.LUM = {
       fr: "Lūm, c'est un photographe et un réalisateur. On a grandi sur scène, à photographier et filmer la musique live, et on emmène ce regard partout où une image doit être pensée : films, clips, portraits et récits visuels pour des artistes, des labels, des marques et des productions."
     },
     // Adresse générale de Lūm (laisser vide "" tant qu'elle n'existe pas)
-    email: "",
+    email: "lumphotofilm@gmail.com",
     instagram: "",            // ex. "https://instagram.com/lum.studio"
     city: "[Ville]",
     // Image d'ouverture de l'accueil. heroVideo (mp4, muet, en boucle) est facultatif.
@@ -55,7 +55,8 @@ window.LUM = {
       },
       instagram: "https://www.instagram.com/godard_rem/",
       instagramHandle: "@godard_rem",
-      email: "godardrem@gmail.com"
+      email: "godardrem@gmail.com",
+      phone: "06 29 54 68 52"
     },
     {
       name: "Jonathan Millien",
@@ -67,7 +68,8 @@ window.LUM = {
       },
       instagram: "https://www.instagram.com/through_the_alphalens/",
       instagramHandle: "@through_the_alphalens",
-      email: "jo.millien@gmail.com"
+      email: "jo.millien@gmail.com",
+      phone: "06 03 03 38 24"
     }
   ],
 
