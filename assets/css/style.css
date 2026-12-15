@@ -510,3 +510,22 @@ button.frame{display:block;width:100%;padding:0}
 @media (prefers-reduced-motion:reduce){.pageHead h1::before,.subnav a[aria-current] i,.subnav a[aria-current]::after{animation:none}}
 @media (max-width:600px){.subnav a{padding:10px 16px 10px 13px;font-size:14px}}
 .artists.multi{flex-wrap:wrap;white-space:normal;row-gap:8px}
+
+/* ---------- v9 : son au survol ---------- */
+.sound{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:11px 18px 11px 14px;border:1px solid rgba(244,241,234,.2);border-radius:999px;background:none;color:rgba(244,241,234,.8);font:600 14px/1 var(--text);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.sound i{width:8px;height:8px;border-radius:50%;background:rgba(244,241,234,.3);transition:background .4s,box-shadow .4s}
+.sound:hover{color:var(--creme);border-color:rgba(244,241,234,.45)}
+.sound[aria-pressed="true"]{color:var(--creme);background:rgba(244,241,234,.08);border-color:transparent}
+.sound[aria-pressed="true"] i{animation:lampe 6s linear infinite}
+.nowPlaying{position:fixed;left:50%;bottom:22px;z-index:80;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:12px 18px;border-radius:999px;background:rgba(18,18,20,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(244,241,234,.1);font:500 14px/1.2 var(--text);color:rgba(244,241,234,.8);white-space:nowrap;transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.nowPlaying.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.nowPlaying b{font:700 15px/1 var(--display);color:var(--creme)}
+.nowPlaying .tt{overflow:hidden;text-overflow:ellipsis;max-width:26ch}
+.nowPlaying a{color:#1ed760;border-bottom:1px solid rgba(30,215,96,.4)}
+.nowPlaying small{font-size:11px;color:var(--gris)}
+.nowPlaying .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.nowPlaying .eq i{width:3px;height:100%;border-radius:2px;background:var(--spectre);background-size:100% 400%;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.nowPlaying .eq i:nth-child(2){animation-delay:-.35s}
+.nowPlaying .eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media (max-width:600px){.nowPlaying{gap:8px;font-size:12px;padding:10px 14px}.nowPlaying small,.nowPlaying .tt{display:none}}

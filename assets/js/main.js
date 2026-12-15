@@ -407,6 +407,59 @@ if (page === 'photography') {
   };
   $('#artists').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) filt(b.dataset.f); });
   $('#palette').addEventListener('click', e => { const c = e.target.closest('.cell'); if (c && !c.classList.contains('dim')) openLB(all, +c.dataset.i); });
+
+  /* ---------- Son au survol : 15 s d'extrait par artiste ----------
+     Les navigateurs bloquent le son tant que le visiteur n'a pas cliqué :
+     d'où le bouton « Son ». Extraits officiels (Apple Music), lien Spotify. */
+  const SND = D.sounds || {};
+  const btn = $('#soundBtn'), chip = $('#nowPlaying');
+  const au = new Audio(); au.preload = 'none'; au.crossOrigin = 'anonymous';
+  let on = false, curA = '', stopT = 0, fadeT = 0;
+  const cache = {};
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+  const find = name => cache[name] || (cache[name] = new Promise(res => {
+    const s = SND[name] || {}, cb = '__lum' + Math.random().toString(36).slice(2);
+    const sc = document.createElement('script');
+    const done = v => { delete window[cb]; sc.remove(); res(v); };
+    window[cb] = r => {
+      const list = (r && r.results || []).filter(x => x.previewUrl);
+      const want = norm(name), wantT = norm(s.track);
+      const byA = list.filter(x => norm(x.artistName).includes(want));
+      const hit = byA.find(x => wantT && norm(x.trackName).includes(wantT)) || byA[0] || null;
+      done(hit && { url: hit.previewUrl, title: s.track || hit.trackName });
+    };
+    sc.onerror = () => done(null);
+    sc.src = `https://itunes.apple.com/search?term=${encodeURIComponent(name + ' ' + (s.track || ''))}&media=music&entity=song&country=FR&limit=15&callback=${cb}`;
+    document.head.append(sc); setTimeout(() => window[cb] && done(null), 6000);
+  }));
+  const fade = (to, ms, then) => {
+    clearInterval(fadeT); const from = au.volume, t0 = performance.now();
+    fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); au.volume = from + (to - from) * k; if (k >= 1) { clearInterval(fadeT); then && then(); } }, 30);
+  };
+  const stop = () => { clearTimeout(stopT); curA = ''; chip.classList.remove('on'); fade(0, 500, () => au.pause()); };
+  const play = async name => {
+    if (!on || !name || name === curA || /^\[/.test(name)) return;
+    curA = name; clearTimeout(stopT);
+    const s = SND[name] || {};
+    chip.innerHTML = `<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>${esc(name)}</b><span class="tt">…</span>${s.spotify ? `<a href="${esc(s.spotify)}" target="_blank" rel="noopener">${FR ? 'Écouter sur Spotify' : 'Listen on Spotify'} ↗</a>` : ''}<small>${FR ? 'Extrait' : 'Preview'} · Apple Music</small>`;
+    chip.classList.add('on');
+    const hit = await find(name);
+    if (curA !== name) return;
+    if (!hit) { $('.tt', chip).textContent = FR ? 'extrait indisponible' : 'preview unavailable'; return; }
+    $('.tt', chip).textContent = hit.title;
+    au.src = hit.url; au.currentTime = 0; au.volume = 0;
+    try { await au.play(); fade(.9, 700); } catch { return; }
+    stopT = setTimeout(() => { if (curA === name) stop(); }, 15000);
+  };
+  btn?.addEventListener('click', () => {
+    on = !on; btn.setAttribute('aria-pressed', on);
+    btn.querySelector('span').textContent = on ? (FR ? 'Son activé' : 'Sound on') : (FR ? 'Activer le son' : 'Sound');
+    if (on) { au.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; au.play().catch(() => {}); }
+    else stop();
+  });
+  $('#palette').addEventListener('mouseover', e => { const c = e.target.closest('.cell'); if (c && !c.classList.contains('dim')) play(c.dataset.a); });
+  $('#palette').addEventListener('mouseleave', () => { if (curA) setTimeout(() => { if (!$('#palette').matches(':hover')) stop(); }, 350); });
+  $('#palette').addEventListener('touchstart', e => { const c = e.target.closest('.cell'); if (c) play(c.dataset.a); }, { passive: true });
   settle(document);
 }
 

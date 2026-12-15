@@ -130,9 +130,9 @@ window.LUM = {
     "01": { w: 1622, h: 2028, artist: "Fatoumata Diawara", venue: "L'Olympia, Paris" },   // 8894e919-A7407386-Editt.png
     "02": { w: 2200, h: 1523, artist: "Broken Back", venue: "La Nef, Angoulême" },   // 93553716-2.BROKENBACK.jpeg
     "03": { w: 1376, h: 1720 },   // 9e225399-Screenshot_2026-12-15_at_16-37-29_Instagram.png
-    "04": { w: 1718, h: 2200, artist: "Pépite", venue: "Festival Transatlantique, Saintes" },   // d1ff4443-1.2.Pe_pite.jpg
+    "04": { w: 1718, h: 2200, artist: "Pépite", venue: "Festival Transe Atlantique, Saintes" },   // d1ff4443-1.2.Pe_pite.jpg
     "05": { w: 1724, h: 2157, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // e9f51f48-_ze_ezlmf_e.png
-    "06": { w: 2200, h: 1620, artist: "James Baker", venue: "Festival Transatlantique, Saintes" },   // fc48ad12-1.2.FRE_RESGODARD.jpg
+    "06": { w: 2200, h: 1620, artist: "James Baker", venue: "Festival Transe Atlantique, Saintes" },   // fc48ad12-1.2.FRE_RESGODARD.jpg
     "07": { w: 1513, h: 2121, artist: "Amy Gadiaga" },   // 2.godard_rem.png
     "08": { w: 1467, h: 2200, artist: "ZAZ", venue: "L'Olympia, Paris" },   // 6.png
     "09": { w: 1467, h: 2200, artist: "Pierre de Maere", venue: "L'Olympia, Paris" },   // A7400209-Edit.png
@@ -140,7 +140,7 @@ window.LUM = {
     "11": { w: 1760, h: 2200, artist: "EsDeeKid", venue: "L'Olympia, Paris" },   // A7408781-Enhanced-NR-Edit.png
     "12": { w: 2200, h: 1928, artist: "Broken Back", venue: "La Nef, Angoulême" },   // BROKEN.png
     "13": { w: 1652, h: 2066, artist: "EsDeeKid", venue: "L'Olympia, Paris" },   // Calque 0 copie 5@1x_1-1.png
-    "14": { w: 1620, h: 2200, artist: "Julien Granel", venue: "Festival Transatlantique, Saintes" },   // FRÈRES.GODARD.jpg
+    "14": { w: 1620, h: 2200, artist: "Julien Granel", venue: "Festival Transe Atlantique, Saintes" },   // FRÈRES.GODARD.jpg
     "15": { w: 1376, h: 1720 },   // Screenshot 2026-12-15 at 16-37-47 Instagram.png
     "16": { w: 1484, h: 1484 },   // Screenshot 2026-12-15 at 18-13-02 Instagram.png
     "17": { w: 2200, h: 1822, artist: "Favé", venue: "La Cigale, Paris" },   // Teinte_Saturation 1 copie.png
@@ -215,6 +215,24 @@ window.LUM = {
     { layout: "wide-center", photos: ["21", "00", "09"] },
     { layout: "wides-big",   photos: ["06", "02", "30"] }                // contre-jours, nuit
   ],
+
+  /* ---------- SON au survol (page Photography) ----------
+     Pour chaque artiste : le titre joué (extrait officiel de 15 s, trouvé
+     automatiquement sur Apple Music à partir du nom + du titre) et le lien Spotify
+     affiché pendant l'écoute. Laisser track vide = titre le plus connu trouvé. */
+  sounds: {
+    "Pierre de Maere":   { track: "Un jour je marierai un ange", spotify: "https://open.spotify.com/track/6IQZk98yvwlSVy9xSGvWbo" },
+    "Fatoumata Diawara": { track: "Nterini", spotify: "https://open.spotify.com/track/4xAUEwVbO5BhqsH49CAOhI" },
+    "ZAZ":               { track: "Je veux", spotify: "https://open.spotify.com/track/734dz1YaFITwawPpM25fSt" },
+    "Favé":              { track: "Flashback", spotify: "https://open.spotify.com/track/2PWJx5FwMrMVEaTjwYait1" },
+    "Aupinard":          { track: "j'ai encore rêvé d'elle", spotify: "https://open.spotify.com/track/60WnlL6rRVJbbEFjwHdSW1" },
+    "EsDeeKid":          { track: "4 Raws", spotify: "https://open.spotify.com/track/554qQSs9lpRVq6TlaaiIKT" },
+    "Broken Back":       { track: "Halcyon Birds", spotify: "https://open.spotify.com/track/1WC2ctyzNjpgkhF0dplias" },
+    "Pépite":            { track: "", spotify: "https://open.spotify.com/artist/0oA0cg7ajEwV0EXKCAlQ63" },
+    "Julien Granel":     { track: "Sunlight", spotify: "https://open.spotify.com/track/72dO0actkCPpF7dJIwXoV8" },
+    "James Baker":       { track: "Ma base", spotify: "https://open.spotify.com/track/68KdYhrEppDrJKKfq2iPTC" },
+    "Amy Gadiaga":       { track: "BabyGoated", spotify: "https://open.spotify.com/track/3LcFFMjq0CDymzpIk69JS5" }
+  },
 
   photoProjects: [
     {
