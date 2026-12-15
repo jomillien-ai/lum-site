@@ -134,55 +134,49 @@ window.LUM = {
   /* ---------- PHOTOGRAPHY — LIVE ----------
      Chaque projet = une page. "featured: true" = affiché sur l'accueil.
      "photos" = liste de numéros de la photothèque, dans l'ordre voulu.
-     Les noms entre [crochets] sont à confirmer : je les ai déduits des noms de fichiers. */
+     Les photos sont classées en SÉRIES PAR LUMIÈRE (Blue, Red, Backlight, Amber)
+     plutôt que par artiste. Pour créer un projet par artiste, copier un bloc,
+     changer slug / artist / event et y déplacer les numéros. */
   photoProjects: [
     {
       slug: "zaz",
       artist: "ZAZ",
-      event: "[Nom de la tournée]",
-      venue: "[Salle]", city: "[Ville]", date: "[Mois Année]",
+      event: "Tours, live & posters",
+      venue: "Arenas, Zéniths & festivals", city: "Europe", date: "2023 — 2026",
       type: "Tour", featured: true, cover: 1,
-      photos: ["18", "30", "31"]
+      photos: ["18", "30", "31", "03", "29", "15", "16"]
     },
     {
-      slug: "broken-back",
-      artist: "[Broken Back]",
-      event: "[Nom du concert]",
-      venue: "[Salle]", city: "[Ville]", date: "[Mois Année]",
-      type: "Concert", featured: true, cover: 0,
-      photos: ["00", "12", "02"]
+      slug: "blue-light",
+      artist: "Blue Light",
+      event: "Live series — cold light, haze and silhouettes",
+      venue: "Various", city: "Various", date: "2024 — 2026",
+      type: "Series", featured: true, cover: 1,
+      photos: ["10", "27", "23", "19", "12", "24", "25", "17", "04"]
     },
     {
-      slug: "freres-godard",
-      artist: "[Frères Godard]",
-      event: "[Nom du concert]",
-      venue: "[Salle]", city: "[Ville]", date: "[Mois Année]",
-      type: "Concert", featured: true, cover: 1,
-      photos: ["06", "14"]
+      slug: "red-light",
+      artist: "Red Light",
+      event: "Live series — red stage light, close and physical",
+      venue: "Various", city: "Various", date: "2024 — 2026",
+      type: "Series", featured: true, cover: 0,
+      photos: ["22", "28", "14", "01", "08", "11", "26"]
     },
     {
-      slug: "au-pinard",
-      artist: "[Nom de l'artiste]",
-      event: "[Au Pinard]",
-      venue: "[Lieu]", city: "[Ville]", date: "[Mois Année]",
-      type: "Festival", featured: true, cover: 0,
-      photos: ["28", "20", "19"]
+      slug: "backlight",
+      artist: "Backlight",
+      event: "Live series — spotlights, shadows and contre-jour",
+      venue: "Various", city: "Various", date: "2024 — 2026",
+      type: "Series", featured: true, cover: 0,
+      photos: ["09", "02", "06", "13", "07", "21"]
     },
     {
-      slug: "pepite",
-      artist: "[Pépite]",
-      event: "[Nom du concert]",
-      venue: "[Salle]", city: "[Ville]", date: "[Mois Année]",
-      type: "Concert", featured: false, cover: 0,
-      photos: ["04"]
-    },
-    {
-      slug: "selection",
-      artist: "Live selection",
-      event: "[Photos à classer par artiste]",
-      venue: "[Divers]", city: "[Divers]", date: "[Années]",
-      type: "Selection", featured: false, cover: 2,
-      photos: ["09", "22", "10", "27", "25", "23", "05", "32", "01", "11", "13", "21", "24", "26", "08", "17", "07"]
+      slug: "amber",
+      artist: "Amber",
+      event: "Live series — warm light, tungsten and skin",
+      venue: "Various", city: "Various", date: "2024 — 2026",
+      type: "Series", featured: false, cover: 0,
+      photos: ["05", "00", "20", "32"]
     }
   ],
 
