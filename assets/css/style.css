@@ -509,3 +509,4 @@ button.frame{display:block;width:100%;padding:0}
 @keyframes halo{0%,100%{left:0;opacity:.6}50%{left:72%;opacity:1}}
 @media (prefers-reduced-motion:reduce){.pageHead h1::before,.subnav a[aria-current] i,.subnav a[aria-current]::after{animation:none}}
 @media (max-width:600px){.subnav a{padding:10px 16px 10px 13px;font-size:14px}}
+.artists.multi{flex-wrap:wrap;white-space:normal;row-gap:8px}

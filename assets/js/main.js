@@ -386,12 +386,14 @@ if (page === 'photography') {
   /* Tous les noms sur une seule ligne : la taille s'ajuste à la largeur */
   const fitNames = () => {
     const ul = $('#artists'); if (!ul) return;
-    ul.style.removeProperty('--af');
+    ul.style.removeProperty('--af'); ul.classList.remove('multi');
     const span = () => { const r = ul.getBoundingClientRect(), l = ul.lastElementChild?.getBoundingClientRect(); return l ? l.right - r.left : 0; };
     for (let k = 0; k < 4 && span() > ul.clientWidth; k++) {
       const f = parseFloat(getComputedStyle(ul).fontSize);
       ul.style.setProperty('--af', Math.max(9, f * ul.clientWidth / span() * .99) + 'px');
     }
+    // Trop petit pour tenir sur une ligne (téléphone) : on passe sur plusieurs lignes, lisibles
+    if (parseFloat(getComputedStyle(ul).fontSize) < 12) { ul.style.setProperty('--af', '17px'); ul.classList.add('multi'); }
   };
   fitNames(); document.fonts?.ready.then(fitNames); addEventListener('resize', fitNames);
   let cur = '';
