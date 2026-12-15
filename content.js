@@ -235,6 +235,15 @@ window.LUM = {
       // Instagram : id = la partie après /p/ ou /reel/ dans l'adresse
       provider: "instagram", id: "DX9o_nbMXcX", poster: "",
       featured: false
+    },
+    {
+      title: "[Titre de la vidéo]",
+      artist: "[Nom de l'artiste]",
+      venue: "[Lieu]",
+      date: "[Mois Année]",
+      type: "[Type de réalisation]",
+      provider: "instagram", id: "DV_P8cgjMZJ", poster: "",
+      featured: false
     }
   ],
 
