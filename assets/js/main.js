@@ -337,7 +337,7 @@ if (page === 'photography') {
     let list = projects.filter(p => filter === 'All' || p.type === filter);
     if (sort === 'artist') list = [...list].sort((a, b) => plain(a.artist).localeCompare(plain(b.artist)));
     $('#filters').innerHTML = types.map(x => `<button class="chip" data-f="${esc(x)}" aria-pressed="${x === filter}">${x === 'All' ? 'All projects' : esc(x)}</button>`).join('')
-      + `<span class="sep" aria-hidden="true"></span><button class="chip" data-s="date" aria-pressed="${sort === 'date'}">Latest</button><button class="chip" data-s="artist" aria-pressed="${sort === 'artist'}">By artist</button>`;
+      + `<span class="sep" aria-hidden="true"></span><button class="chip" data-s="date" aria-pressed="${sort === 'date'}">Latest</button><button class="chip" data-s="artist" aria-pressed="${sort === 'artist'}">A–Z</button>`;
     fill('#works', list.map(workTile).join('') || '<p class="label">No project in this category yet.</p>');
   };
   $('#filters').addEventListener('click', e => {

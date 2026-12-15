@@ -150,7 +150,7 @@ window.LUM = {
       slug: "blue-light",
       artist: "Blue Light",
       event: "Live series — cold light, haze and silhouettes",
-      venue: "Various", city: "Various", date: "2024 — 2026",
+      venue: "Various", city: "Various", date: "Ongoing",
       type: "Series", featured: true, cover: 1,
       photos: ["10", "27", "23", "19", "12", "24", "25", "17", "04"]
     },
@@ -158,7 +158,7 @@ window.LUM = {
       slug: "red-light",
       artist: "Red Light",
       event: "Live series — red stage light, close and physical",
-      venue: "Various", city: "Various", date: "2024 — 2026",
+      venue: "Various", city: "Various", date: "Ongoing",
       type: "Series", featured: true, cover: 0,
       photos: ["22", "28", "14", "01", "08", "11", "26"]
     },
@@ -166,7 +166,7 @@ window.LUM = {
       slug: "backlight",
       artist: "Backlight",
       event: "Live series — spotlights, shadows and contre-jour",
-      venue: "Various", city: "Various", date: "2024 — 2026",
+      venue: "Various", city: "Various", date: "Ongoing",
       type: "Series", featured: true, cover: 0,
       photos: ["09", "02", "06", "13", "07", "21"]
     },
@@ -174,7 +174,7 @@ window.LUM = {
       slug: "amber",
       artist: "Amber",
       event: "Live series — warm light, tungsten and skin",
-      venue: "Various", city: "Various", date: "2024 — 2026",
+      venue: "Various", city: "Various", date: "Ongoing",
       type: "Series", featured: false, cover: 0,
       photos: ["05", "00", "20", "32"]
     }
