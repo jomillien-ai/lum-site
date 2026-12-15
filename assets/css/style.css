@@ -398,3 +398,4 @@ button.frame{display:block;width:100%;padding:0}
 .vswitch button{padding:8px 12px;border-radius:999px;color:rgba(244,241,234,.75);font-size:13px}
 .vswitch button[aria-current]{background:var(--creme);color:var(--noir)}
 @media (max-width:600px){.vswitch{width:calc(100vw - 24px);overflow-x:auto;justify-content:flex-start}.vswitch.vars{flex-wrap:nowrap}.vswitch a,.vswitch button,.vswitch span{white-space:nowrap}}
+.vswitch.frames{bottom:122px}

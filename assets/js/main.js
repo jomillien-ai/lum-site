@@ -403,6 +403,12 @@ document.addEventListener('click', e => {
   $('#clipImg')?.setAttribute('href', `assets/img/hero/lum-duo-clip-${b.dataset.clipv}.jpg`);
   $$('[data-clipv]').forEach(x => x.toggleAttribute('aria-current', x === b));
 });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-clipf]'); if (!b) return;
+  const [x, y, w, h] = b.dataset.clipf.split(','), im = $('#clipImg');
+  if (im) Object.entries({ x, y, width: w, height: h }).forEach(([k, v]) => im.setAttribute(k, v));
+  $$('[data-clipf]').forEach(z => z.toggleAttribute('aria-current', z === b));
+});
 
 settle(document);
 }
