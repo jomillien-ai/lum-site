@@ -26,9 +26,9 @@ window.LUM = {
   site: {
     name: "Lūm",
     signature: "Photography, Film & Live Music.",
-    intro: "A photographer and a filmmaker. One stage, two ways of seeing it.",
+    intro: "A photographer and a filmmaker. From the stage to the screen.",
     statement:
-      "Lūm is a creative duo working where music meets image: live photography, concert films and backstage stories for artists, labels and productions.",
+      "Lūm is a photographer and a filmmaker. We grew up on stage, shooting live music, and we take that eye everywhere an image needs directing: films, music videos, portraits and visual stories for artists, labels, brands and productions.",
     // Adresse générale de Lūm (laisser vide "" tant qu'elle n'existe pas)
     email: "",
     instagram: "",            // ex. "https://instagram.com/lum.studio"
@@ -63,12 +63,12 @@ window.LUM = {
 
   /* Ce que fait Lūm (affiché sur About et l'accueil) */
   services: [
-    "Live photography",
-    "Concert & festival films",
-    "Live sessions",
-    "Backstage documentary",
-    "Artist portraits",
-    "Tour content"
+    "Live photography & concert films",
+    "Music videos & live sessions",
+    "Short films & directing",
+    "Documentary & backstage",
+    "Portraits & artist imagery",
+    "Brand & editorial content"
   ],
 
   /* ---------- PHOTOTHÈQUE ----------
