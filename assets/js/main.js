@@ -363,8 +363,7 @@ if (page === 'photography') {
   const owner = id => projects.find(p => !p.series && p.photos.some(ph => ph.id === id));
   const info = ph => { const p = owner(ph.id) || {}; return {
     who: ph.artist || p.artist || '[Artiste]',
-    where: ph.venue || [p.venue, p.city].filter(Boolean).join(', ') || '[Lieu]',
-    when: ph.date || p.date || '[Date]' }; };
+    where: ph.venue || [p.venue, p.city].filter(Boolean).join(', ') || '[Lieu]' }; };
   const all = [];
   const bands = (D.palette || []).map(bd => {
     const [rows, slots] = LAY[bd.layout] || LAY.four;
@@ -372,8 +371,8 @@ if (page === 'photography') {
       const ph = pic(id); if (!ph || !slots[k]) return '';
       const [c, r, w, h] = slots[k], x = info(ph), n = all.length;
       const big = w >= 6 || (bd.layout === 'three' && k === 0);
-      all.push({ ...ph, ...x, cap: `${x.who} — ${x.where} · ${x.when}`, alt: ph.alt || `${plain(x.who)}, live photo` });
-      return `<button class="cell rv${big ? ' big' : ''}" style="grid-area:${r + 1}/${c + 1}/span ${h}/span ${w};--d:${k * 70}ms;--mar:${w}/${h}" data-i="${n}" data-a="${esc(plain(x.who))}" aria-label="Agrandir : ${esc(plain(x.who))}">${img(big ? { ...ph, thumb: ph.src } : ph)}<span class="glow" aria-hidden="true"></span><span class="hov"><b>${t(x.who)}</b><span>${t(x.where)}</span><span>${t(x.when)}</span></span></button>`;
+      all.push({ ...ph, ...x, cap: `${x.who} — ${x.where}`, alt: ph.alt || `${plain(x.who)}, live photo` });
+      return `<button class="cell rv${big ? ' big' : ''}" style="grid-area:${r + 1}/${c + 1}/span ${h}/span ${w};--d:${k * 70}ms;--mar:${w}/${h}" data-i="${n}" data-a="${esc(plain(x.who))}" aria-label="Agrandir : ${esc(plain(x.who))}">${img(big ? { ...ph, thumb: ph.src } : ph)}<span class="glow" aria-hidden="true"></span><span class="hov"><b>${t(x.who)}</b><span>${t(x.where)}</span></span></button>`;
     }).join('');
     return `<div class="band" style="--rows:${rows}">${cells}</div>`;
   });
