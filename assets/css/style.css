@@ -529,3 +529,42 @@ button.frame{display:block;width:100%;padding:0}
 .nowPlaying .eq i:nth-child(3){animation-delay:-.7s}
 @keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 @media (max-width:600px){.nowPlaying{gap:8px;font-size:12px;padding:10px 14px}.nowPlaying small,.nowPlaying .tt{display:none}}
+
+/* ---------- v10 : téléphone Instagram ---------- */
+.igWrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(10px,2vw,30px) 0}
+.igSide{display:flex;justify-content:flex-end}
+.igSide:last-child{justify-content:flex-start}
+.igAcc{display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;border:1px solid rgba(244,241,234,.12);border-radius:999px;transition:border-color .3s,background .3s}
+.igAcc:hover{border-color:rgba(244,241,234,.35);background:rgba(244,241,234,.04)}
+.igAcc > span:nth-child(2){display:flex;flex-direction:column;gap:4px}
+.igAcc b{font:700 16px/1 var(--display);color:var(--creme)}
+.igAcc small{font-size:12px;color:var(--gris)}
+.igAcc em{font-style:normal;font-size:13px;color:rgba(244,241,234,.75);margin-left:6px}
+.igRing{position:relative;width:46px;height:46px;border-radius:50%;padding:2px;background:conic-gradient(from 0deg,#FFB000,#FF4D2E,#E0218A,#6A3CFF,#1E9BFF,#20E3D2,#FFB000);animation:spin 6s linear infinite}
+.igRing b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--noir);font:800 18px/1 var(--display);color:var(--creme);animation:spin 6s linear infinite reverse}
+@keyframes spin{to{transform:rotate(1turn)}}
+.phone{position:relative;width:min(340px,82vw,calc(80vh * 9 / 19));aspect-ratio:9/19}
+.phGlow{position:absolute;inset:-14%;border-radius:40%;background:conic-gradient(from 0deg,#FFB000,#FF4D2E,#E0218A,#6A3CFF,#1E9BFF,#20E3D2,#FFB000);filter:blur(60px);opacity:.38;animation:spin 14s linear infinite;pointer-events:none}
+.phBody{position:absolute;inset:0;border-radius:48px;padding:12px;background:#050506;box-shadow:0 0 0 1.5px rgba(244,241,234,.14),0 0 0 7px #121214,0 30px 80px rgba(0,0,0,.6)}
+.phBody::before{content:"";position:absolute;inset:-7px;border-radius:55px;padding:1.5px;background:conic-gradient(from var(--a,0deg),rgba(255,176,0,.9),rgba(224,33,138,.9),rgba(30,155,255,.9),rgba(32,227,210,.9),rgba(255,176,0,.9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;pointer-events:none}
+.phNotch{position:absolute;top:20px;left:50%;z-index:3;width:96px;height:26px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.phScreen{position:relative;height:100%;border-radius:37px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;background:#0d0d0f}
+.phScreen::-webkit-scrollbar{display:none}
+.phSlide{position:relative;height:100%;scroll-snap-align:start;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1a1a1f,#0b0b0c)}
+.phSlide iframe{position:absolute;left:50%;top:-56px;width:328px;height:calc(100% + 56px);border:0;transform:translateX(-50%);background:transparent}
+.phOpen{position:absolute;left:50%;bottom:16px;z-index:2;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(10,10,11,.75);backdrop-filter:blur(8px);font-size:12px;color:var(--creme);white-space:nowrap}
+.phDots{position:absolute;right:-26px;top:50%;display:flex;flex-direction:column;gap:8px;transform:translateY(-50%)}
+.phDots button{width:6px;height:6px;border:0;border-radius:50%;padding:0;background:rgba(244,241,234,.25);cursor:pointer;transition:height .3s,background .3s}
+.phDots button[aria-current]{height:18px;border-radius:4px;background:linear-gradient(#FFB000,#E0218A,#1E9BFF)}
+.phNav{position:absolute;left:-58px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,241,234,.18);background:rgba(10,10,11,.6);color:var(--creme);font-size:16px;cursor:pointer;transition:border-color .3s,background .3s}
+.phNav:hover{border-color:rgba(244,241,234,.5);background:rgba(244,241,234,.08)}
+.phNav.up{top:calc(50% - 48px)}
+.phNav.down{top:calc(50% + 8px)}
+@media (max-width:900px){
+  .igWrap{grid-template-columns:1fr;justify-items:center}
+  .igSide,.igSide:last-child{justify-content:center}
+  .igSide:first-child{order:2}.phone{order:1}.igSide:last-child{order:3}
+  .phNav{display:none}
+  .phDots{right:-18px}
+}
+@media (prefers-reduced-motion:reduce){.phGlow,.igRing,.igRing b{animation:none}}

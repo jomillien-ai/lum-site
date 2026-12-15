@@ -223,6 +223,29 @@ $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 $$('[data-ig]').forEach(el => { if (D.site?.instagram) { el.href = D.site.instagram; el.hidden = false; } });
 
 
+
+/* =================== Instagram : téléphone au centre =================== */
+function igPhone() {
+  const box = $('#igPhone'); if (!box) return;
+  const W = D.instagramWall || {}, posts = W.posts || [], acc = W.accounts || [];
+  const accHTML = a => `<a class="igAcc rv" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="igRing" aria-hidden="true"><b>${esc(a.handle.replace('@', '').slice(0, 1).toUpperCase())}</b></span><span><b>${esc(a.handle)}</b><small>${esc(a.who || '')}</small></span><em>${FR ? 'Suivre' : 'Follow'} ↗</em></a>`;
+  box.innerHTML = `<div class="igSide">${acc[0] ? accHTML(acc[0]) : ''}</div>
+    <div class="phone rv"><div class="phGlow" aria-hidden="true"></div><div class="phBody"><div class="phNotch" aria-hidden="true"></div>
+      <div class="phScreen" tabindex="0" aria-label="Instagram">${posts.map((id, k) => `<div class="phSlide" data-k="${k}"><iframe data-src="https://www.instagram.com/p/${encodeURIComponent(id)}/embed/" title="Instagram ${k + 1}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" scrolling="no"></iframe><a class="phOpen" href="https://www.instagram.com/p/${encodeURIComponent(id)}/" target="_blank" rel="noopener">${FR ? 'Ouvrir sur Instagram' : 'Open on Instagram'} ↗</a></div>`).join('')}</div>
+      <div class="phDots">${posts.map((_, k) => `<button data-go="${k}" aria-label="${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div></div>
+      <button class="phNav up" data-step="-1" aria-label="${FR ? 'Précédente' : 'Previous'}">↑</button><button class="phNav down" data-step="1" aria-label="${FR ? 'Suivante' : 'Next'}">↓</button></div>
+    <div class="igSide">${acc[1] ? accHTML(acc[1]) : ''}</div>`;
+  const scr = $('.phScreen', box), dots = $$('.phDots button', box);
+  const cur = () => Math.round(scr.scrollTop / scr.clientHeight);
+  const go = k => scr.scrollTo({ top: Math.max(0, Math.min(posts.length - 1, k)) * scr.clientHeight, behavior: reduce ? 'auto' : 'smooth' });
+  box.addEventListener('click', e => { const s = e.target.closest('[data-step]'), d = e.target.closest('[data-go]'); if (s) go(cur() + +s.dataset.step); if (d) go(+d.dataset.go); });
+  scr.addEventListener('scroll', () => { const k = cur(); dots.forEach((d, i) => d.toggleAttribute('aria-current', i === k)); }, { passive: true });
+  const load = () => $$('iframe[data-src]', box).forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); });
+  if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); o.disconnect(); } }, { rootMargin: '300px' }); o.observe(box); } else load();
+  settle(box);
+}
+igPhone();
+
 /* =================== Vitrine : affiches au centre, photos autour =================== */
 function vitrine() {
   const box = $('#vt'); if (!box) return;

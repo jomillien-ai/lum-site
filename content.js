@@ -357,6 +357,17 @@ window.LUM = {
     }
   ],
 
+  /* ---------- INSTAGRAM (accueil) : téléphone au centre ----------
+     posts : identifiants des publications / reels Instagram (la partie après
+     /p/ ou /reel/ dans l'adresse), dans l'ordre de défilement. */
+  instagramWall: {
+    accounts: [
+      { handle: "@through_the_alphalens", url: "https://www.instagram.com/through_the_alphalens/", who: "Jonathan Millien" },
+      { handle: "@godard_rem", url: "https://www.instagram.com/godard_rem/", who: "Rémi Godard" }
+    ],
+    posts: ["DX9o_nbMXcX", "DV_P8cgjMZJ", "DU0bX-wDIgf"]
+  },
+
   /* ---------- BACKSTAGE ----------
      kind : "photo" ou "video". Pour une vidéo : provider + id comme pour les films. */
   backstage: [
