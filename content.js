@@ -140,6 +140,33 @@ window.LUM = {
      Les photos sont classées en SÉRIES PAR LUMIÈRE (Blue, Red, Backlight, Amber)
      plutôt que par artiste. Pour créer un projet par artiste, copier un bloc,
      changer slug / artist / event et y déplacer les numéros. */
+  /* ---------- Page Photography (v3) ----------
+     artists : les noms affichés en haut de la page, dans cet ordre.
+       Pour qu'un nom devienne cliquable (filtre), ajouter artist: "Nom"
+       à ses photos dans la photothèque (library), ex. "10": { w:…, h:…, artist: "ZAZ", venue: "…", date: "…" }.
+     palette : la mosaïque, bloc par bloc, de haut en bas (rangée par couleur / ambiance).
+       Pour déplacer une photo : changer son numéro de place, ou d'un bloc à l'autre.
+       Formes de blocs (nombre de photos entre parenthèses) :
+         "big-left" (5)    une grande photo à gauche + 4 petites
+         "big-right" (5)   4 petites + une grande à droite
+         "big-center" (5)  2 petites, une grande au centre, 2 petites
+         "wide-left" (3)   une photo en largeur (paysage) + 2 verticales
+         "wide-center" (3) verticale, paysage au centre, verticale
+         "three" (3)       trois verticales moyennes
+         "four" (4)        quatre verticales
+         "wides-big" (3)   deux paysages l'un sur l'autre + une grande verticale */
+  artists: ["Pierre de Maere", "Fatoumata Diawara", "ZAZ", "Favé", "Aupinard", "EsDeeKid"],
+  palette: [
+    { layout: "big-left",    photos: ["10", "27", "19", "23", "25"] },   // bleus
+    { layout: "wide-center", photos: ["04", "17", "24"] },
+    { layout: "wide-left",   photos: ["12", "26", "01"] },               // bleu → rouge
+    { layout: "big-right",   photos: ["08", "14", "11", "28", "22"] },   // violets, magentas
+    { layout: "wide-center", photos: ["13", "18", "32"] },               // rouges, orangés
+    { layout: "four",        photos: ["31", "05", "20", "07"] },         // ambre, chaud
+    { layout: "wide-center", photos: ["21", "00", "09"] },
+    { layout: "wides-big",   photos: ["06", "02", "30"] }                // contre-jours, nuit
+  ],
+
   photoProjects: [
     {
       slug: "zaz",

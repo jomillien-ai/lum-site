@@ -332,31 +332,54 @@ if (page === 'home') {
 }
 
 if (page === 'photography') {
-  /* Une seule page : une section (« compartiment ») par thème, menu des thèmes collant en haut.
-     Pour chaque photo, artiste / lieu / date viennent de la photothèque (library) si renseignés,
-     sinon du projet. */
-  const info = (p, ph) => ({
-    who: ph.artist || (p.series ? '[Artiste]' : p.artist),
-    where: ph.venue || (p.series ? '[Lieu]' : [p.venue, p.city].filter(Boolean).join(', ')),
-    when: ph.date || (p.series ? '[Date]' : p.date)
+  /* v3 : les artistes en haut, puis une seule mosaïque « palette » rangée par couleur.
+     Artiste / lieu / date : champs de la photo dans library, sinon ceux de son projet (ex. ZAZ). */
+  const LAY = {
+    'big-left':    [8, [[0,0,6,8],[6,0,3,4],[9,0,3,4],[6,4,3,4],[9,4,3,4]]],
+    'big-right':   [8, [[0,0,3,4],[3,0,3,4],[0,4,3,4],[3,4,3,4],[6,0,6,8]]],
+    'big-center':  [8, [[0,0,3,4],[0,4,3,4],[3,0,6,8],[9,0,3,4],[9,4,3,4]]],
+    'wide-left':   [4, [[0,0,6,4],[6,0,3,4],[9,0,3,4]]],
+    'wide-center': [4, [[0,0,3,4],[3,0,6,4],[9,0,3,4]]],
+    'three':       [5, [[0,0,4,5],[4,0,4,5],[8,0,4,5]]],
+    'four':        [4, [[0,0,3,4],[3,0,3,4],[6,0,3,4],[9,0,3,4]]],
+    'wides-big':   [8, [[0,0,6,4],[0,4,6,4],[6,0,6,8]]]
+  };
+  const owner = id => projects.find(p => !p.series && p.photos.some(ph => ph.id === id));
+  const info = ph => { const p = owner(ph.id) || {}; return {
+    who: ph.artist || p.artist || '[Artiste]',
+    where: ph.venue || [p.venue, p.city].filter(Boolean).join(', ') || '[Lieu]',
+    when: ph.date || p.date || '[Date]' }; };
+  const all = [];
+  const bands = (D.palette || []).map(bd => {
+    const [rows, slots] = LAY[bd.layout] || LAY.four;
+    const cells = bd.photos.map((id, k) => {
+      const ph = pic(id); if (!ph || !slots[k]) return '';
+      const [c, r, w, h] = slots[k], x = info(ph), n = all.length;
+      const big = w >= 6 || (bd.layout === 'three' && k === 0);
+      all.push({ ...ph, ...x, cap: `${x.who} — ${x.where} · ${x.when}`, alt: ph.alt || `${plain(x.who)}, live photo` });
+      return `<button class="cell rv${big ? ' big' : ''}" style="grid-area:${r + 1}/${c + 1}/span ${h}/span ${w};--d:${k * 70}ms;--mar:${w}/${h}" data-i="${n}" data-a="${esc(plain(x.who))}" aria-label="Agrandir : ${esc(plain(x.who))}">${img(big ? { ...ph, thumb: ph.src } : ph)}<span class="glow" aria-hidden="true"></span><span class="hov"><b>${t(x.who)}</b><span>${t(x.where)}</span><span>${t(x.when)}</span></span></button>`;
+    }).join('');
+    return `<div class="band" style="--rows:${rows}">${cells}</div>`;
   });
-  $('#themes').innerHTML = projects.map((p, k) => `<a href="#${esc(p.slug)}" data-k="${k}">${t(p.artist)}<sup>${p.photos.length}</sup></a>`).join('');
-  $('#sections').innerHTML = projects.map((p, k) => `<section class="theme" id="${esc(p.slug)}" style="--k:${k}">
-      <header class="themeHead"><span class="themeNo">${String(k + 1).padStart(2, '0')}</span><h2 class="specTitle rv">${t(p.artist)}</h2><p class="themeSub rv">${t(p.event)}</p></header>
-      <div class="jg" data-k="${k}"></div></section>`).join('');
-  projects.forEach((p, k) => {
-    const caps = p.photos.map((ph, n) => { const x = info(p, ph); return { ...ph, ...x, cap: `${x.who} — ${x.where} · ${x.when}`, alt: ph.alt || `${plain(x.who)}, photo ${n + 1}` }; });
-    justified($(`.jg[data-k="${k}"]`), caps, n => openLB(caps, n));
-  });
-  settle($('#sections'));
-  // Menu : thème visible surligné
-  const links = $$('#themes a');
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  $$('.theme').forEach(sec => spy.observe(sec));
-  const go = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'instant' }), 60); };
-  addEventListener('hashchange', go); go();
+  $('#palette').innerHTML = bands.join('');
+  fadeImgs($('#palette'));
+  const count = name => all.filter(p => plain(p.who) === name).length;
+  $('#artists').innerHTML = (D.artists || []).map((name, k) => {
+    const n = count(name);
+    return `<li style="--k:${k}">${n ? `<button class="specTitle rv" data-f="${esc(name)}" aria-pressed="false">${esc(name)}<sup>${n}</sup></button>` : `<span class="specTitle rv">${esc(name)}</span>`}</li>`;
+  }).join('');
+  let cur = '';
+  const filt = name => {
+    cur = cur === name ? '' : name;
+    $$('#artists [data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === cur));
+    $$('#palette .cell').forEach(c => c.classList.toggle('dim', !!cur && c.dataset.a !== cur));
+    $('#palette').classList.toggle('filtered', !!cur);
+    const first = cur && $(`#palette .cell[data-a="${CSS.escape(cur)}"]`);
+    if (first) first.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  };
+  $('#artists').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) filt(b.dataset.f); });
+  $('#palette').addEventListener('click', e => { const c = e.target.closest('.cell'); if (c && !c.classList.contains('dim')) openLB(all, +c.dataset.i); });
+  settle(document);
 }
 
 if (page === 'film') {
