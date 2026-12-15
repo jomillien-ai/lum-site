@@ -405,3 +405,32 @@ button.frame{display:block;width:100%;padding:0}
 .logoClip.dark .base{fill:#0a0a0b}
 .logoClip.dark .outline{display:inline}
 .vswitch.letters{bottom:174px}
+
+/* ---------- V2 : Photography sur une page, couleurs du logo animées ---------- */
+@keyframes specShift{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.themes{position:sticky;top:var(--head);z-index:60;background:rgba(10,10,11,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)}
+.themes .wrap{display:flex;gap:clamp(18px,3vw,40px);overflow-x:auto;scrollbar-width:none}
+.themes .wrap::-webkit-scrollbar{display:none}
+.themes a{position:relative;flex:none;padding:18px 0 16px;font:600 clamp(15px,1.3vw,18px)/1 var(--display);color:rgba(244,241,234,.6);transition:color .3s;white-space:nowrap}
+.themes a sup{font:500 11px var(--text);color:var(--gris);margin-left:4px}
+.themes a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--spectre);background-size:200% 100%;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.themes a:hover,.themes a[aria-current]{color:var(--creme)}
+.themes a:hover::after,.themes a[aria-current]::after{transform:scaleX(1);animation:specShift 3s linear infinite}
+.theme{padding-top:clamp(72px,9vw,130px);scroll-margin-top:calc(var(--head) + 56px)}
+.themeHead{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(16px,2vw,28px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.themeNo{grid-row:span 2;font:500 14px/1 var(--text);color:var(--gris);align-self:start;padding-top:.6em}
+.specTitle{font-size:clamp(44px,7.5vw,120px);letter-spacing:-.045em;background:linear-gradient(90deg,#f4f1ea 0%,#f4f1ea 30%,#ffb000 40%,#ff4d2e 46%,#e0218a 52%,#6a3cff 58%,#1e9bff 64%,#20e3d2 70%,#f4f1ea 80%,#f4f1ea 100%);background-size:250% 100%;background-position:100% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;transition:background-position 1.6s var(--ease)}
+.theme:hover .specTitle,.specTitle.in{animation:titleSweep 7s ease-in-out infinite}
+@keyframes titleSweep{0%{background-position:100% 50%}50%{background-position:0% 50%}100%{background-position:100% 50%}}
+.themeSub{color:var(--gris);font-size:clamp(15px,1.2vw,17px);margin-top:10px}
+/* Survol photo : voile aux couleurs du logo + infos */
+.jg .cell .glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,rgba(255,176,0,.55),rgba(255,77,46,.45),rgba(224,33,138,.45),rgba(106,60,255,.45),rgba(30,155,255,.45),rgba(32,227,210,.55));background-size:300% 300%;mix-blend-mode:soft-light;opacity:0;transition:opacity .6s var(--ease)}
+.jg .cell:hover .glow,.jg .cell:focus-visible .glow{opacity:1;animation:specShift 4s linear infinite}
+.jg .cell::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:var(--spectre);background-size:200% 100%;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.jg .cell:hover::after,.jg .cell:focus-visible::after{transform:scaleX(1);animation:specShift 3s linear infinite}
+.jg .cell .hov{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:44px 16px 16px;text-align:left;background:linear-gradient(180deg,rgba(10,10,11,0),rgba(10,10,11,.78));color:rgba(244,241,234,.85);font-size:13px;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.jg .cell .hov b{font:700 clamp(16px,1.3vw,20px)/1.15 var(--display);letter-spacing:-.015em;color:var(--creme)}
+.jg .cell:hover .hov,.jg .cell:focus-visible .hov{opacity:1;transform:none}
+.jg .cell:hover img{filter:saturate(1.08)}
+@media (hover:none){.jg .cell .hov{opacity:1;transform:none;padding:28px 10px 10px;font-size:12px}.jg .cell .hov b{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.specTitle{background-position:50% 50%}}

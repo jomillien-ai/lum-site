@@ -134,6 +134,9 @@ window.LUM = {
   /* ---------- PHOTOGRAPHY — LIVE ----------
      Chaque projet = une page. "featured: true" = affiché sur l'accueil.
      "photos" = liste de numéros de la photothèque, dans l'ordre voulu.
+     Version 2 : toutes les séries sont sur UNE page, une section par thème.
+     Au survol d'une photo : artiste, lieu, date. Pour les séries, on les renseigne
+     photo par photo dans la photothèque, ex. "22": { w: .., h: .., artist: "Nom", venue: "Salle, Ville", date: "Mars 2026" }.
      Les photos sont classées en SÉRIES PAR LUMIÈRE (Blue, Red, Backlight, Amber)
      plutôt que par artiste. Pour créer un projet par artiste, copier un bloc,
      changer slug / artist / event et y déplacer les numéros. */
@@ -151,7 +154,7 @@ window.LUM = {
       artist: "Blue Light",
       event: "Live series — cold light, haze and silhouettes",
       venue: "Various", city: "Various", date: "Ongoing",
-      type: "Series", featured: true, cover: 1,
+      type: "Series", series: true, featured: true, cover: 1,
       photos: ["10", "27", "23", "19", "12", "24", "25", "17", "04"]
     },
     {
@@ -159,7 +162,7 @@ window.LUM = {
       artist: "Red Light",
       event: "Live series — red stage light, close and physical",
       venue: "Various", city: "Various", date: "Ongoing",
-      type: "Series", featured: true, cover: 0,
+      type: "Series", series: true, featured: true, cover: 0,
       photos: ["22", "28", "14", "01", "08", "11", "26"]
     },
     {
@@ -167,7 +170,7 @@ window.LUM = {
       artist: "Backlight",
       event: "Live series — spotlights, shadows and contre-jour",
       venue: "Various", city: "Various", date: "Ongoing",
-      type: "Series", featured: true, cover: 0,
+      type: "Series", series: true, featured: true, cover: 0,
       photos: ["09", "02", "06", "13", "07", "21"]
     },
     {
@@ -175,7 +178,7 @@ window.LUM = {
       artist: "Amber",
       event: "Live series — warm light, tungsten and skin",
       venue: "Various", city: "Various", date: "Ongoing",
-      type: "Series", featured: false, cover: 0,
+      type: "Series", series: true, featured: false, cover: 0,
       photos: ["05", "00", "20", "32"]
     }
   ],

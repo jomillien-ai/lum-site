@@ -131,7 +131,7 @@ async function justified(box, photos, onOpen) {
     box.innerHTML = rows.map(({ row, sum, full }) => {
       let h = (W - g * (row.length - 1)) / sum;
       if (!full) h = Math.min(h, target || h);
-      return `<div class="row">${row.map(i => `<button class="cell rv" style="width:${(rs[i] * h).toFixed(2)}px;height:${h.toFixed(2)}px" data-i="${i}" aria-label="Agrandir la photo ${i + 1}">${photos[i].src ? img(photos[i]) : ph(photos[i].w, photos[i].h)}<span class="num">${String(i + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')}</span></button>`).join('')}</div>`;
+      return `<div class="row">${row.map(i => `<button class="cell rv" style="width:${(rs[i] * h).toFixed(2)}px;height:${h.toFixed(2)}px" data-i="${i}" aria-label="Agrandir la photo ${i + 1}">${photos[i].src ? img(photos[i]) : ph(photos[i].w, photos[i].h)}<span class="glow" aria-hidden="true"></span><span class="hov"><b>${t(photos[i].who || '')}</b><span>${t(photos[i].where || '')}</span><span>${t(photos[i].when || '')}</span></span></button>`).join('')}</div>`;
     }).join('');
     box.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
     fadeImgs(box);
@@ -332,39 +332,31 @@ if (page === 'home') {
 }
 
 if (page === 'photography') {
-  const idx = $('#index'), proj = $('#project');
-  let filter = 'All';
-  const types = ['All', ...new Set(projects.map(p => p.type).filter(Boolean))];
-  let sort = 'date';
-  const renderIndex = () => {
-    let list = projects.filter(p => filter === 'All' || p.type === filter);
-    if (sort === 'artist') list = [...list].sort((a, b) => plain(a.artist).localeCompare(plain(b.artist)));
-    $('#filters').innerHTML = types.map(x => `<button class="chip" data-f="${esc(x)}" aria-pressed="${x === filter}">${x === 'All' ? 'All projects' : esc(x)}</button>`).join('')
-      + `<span class="sep" aria-hidden="true"></span><button class="chip" data-s="date" aria-pressed="${sort === 'date'}">Latest</button><button class="chip" data-s="artist" aria-pressed="${sort === 'artist'}">A–Z</button>`;
-    fill('#works', list.map(workTile).join('') || '<p class="label">No project in this category yet.</p>');
-  };
-  $('#filters').addEventListener('click', e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    if (b.dataset.f) filter = b.dataset.f; if (b.dataset.s) sort = b.dataset.s; renderIndex();
+  /* Une seule page : une section (« compartiment ») par thème, menu des thèmes collant en haut.
+     Pour chaque photo, artiste / lieu / date viennent de la photothèque (library) si renseignés,
+     sinon du projet. */
+  const info = (p, ph) => ({
+    who: ph.artist || (p.series ? '[Artiste]' : p.artist),
+    where: ph.venue || (p.series ? '[Lieu]' : [p.venue, p.city].filter(Boolean).join(', ')),
+    when: ph.date || (p.series ? '[Date]' : p.date)
   });
-  const route = () => {
-    const slug = decodeURIComponent(location.hash.slice(1));
-    const i = projects.findIndex(p => p.slug === slug);
-    if (i < 0) { idx.hidden = false; proj.hidden = true; document.title = 'Photography — Live · Lūm'; renderIndex(); return; }
-    const p = projects[i], nx = projects[(i + 1) % projects.length];
-    idx.hidden = true; proj.hidden = false;
-    document.title = `${plain(p.artist)} — ${plain(p.event)} · Lūm`;
-    const caps = p.photos.map((ph, k) => ({ ...ph, cap: ph.caption || `${p.artist} — ${p.event}, ${p.venue}, ${p.city} · ${p.date}`, alt: ph.alt || `${plain(p.artist)}, ${plain(p.event)}, photo ${k + 1}` }));
-    proj.innerHTML = `<div class="wrap"><header class="projHead">
-        <div><a class="back" href="photography.html#all">← All projects</a><h1 class="rv">${t(p.artist)}</h1><p class="ev rv">${t(p.event)}</p></div>
-        <dl class="facts rv"><div><dt>Venue</dt><dd>${t(p.venue)}</dd></div><div><dt>City</dt><dd>${t(p.city)}</dd></div><div><dt>Date</dt><dd>${t(p.date)}</dd></div><div><dt>Photos</dt><dd>${p.photos.length}</dd></div></dl>
-      </header><div class="jg" id="jg"></div>
-      ${projects.length > 1 ? `<a class="nextProj" href="photography.html#${esc(nx.slug)}"><span class="label">Next project</span><h2>${t(nx.artist)} →</h2></a>` : ''}</div>`;
-    settle(proj);
-    justified($('#jg'), caps, i2 => openLB(caps, i2));
-    scrollTo({ top: 0, behavior: 'instant' });
-  };
-  addEventListener('hashchange', route); route();
+  $('#themes').innerHTML = projects.map((p, k) => `<a href="#${esc(p.slug)}" data-k="${k}">${t(p.artist)}<sup>${p.photos.length}</sup></a>`).join('');
+  $('#sections').innerHTML = projects.map((p, k) => `<section class="theme" id="${esc(p.slug)}" style="--k:${k}">
+      <header class="themeHead"><span class="themeNo">${String(k + 1).padStart(2, '0')}</span><h2 class="specTitle rv">${t(p.artist)}</h2><p class="themeSub rv">${t(p.event)}</p></header>
+      <div class="jg" data-k="${k}"></div></section>`).join('');
+  projects.forEach((p, k) => {
+    const caps = p.photos.map((ph, n) => { const x = info(p, ph); return { ...ph, ...x, cap: `${x.who} — ${x.where} · ${x.when}`, alt: ph.alt || `${plain(x.who)}, photo ${n + 1}` }; });
+    justified($(`.jg[data-k="${k}"]`), caps, n => openLB(caps, n));
+  });
+  settle($('#sections'));
+  // Menu : thème visible surligné
+  const links = $$('#themes a');
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('.theme').forEach(sec => spy.observe(sec));
+  const go = () => { const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'instant' }), 60); };
+  addEventListener('hashchange', go); go();
 }
 
 if (page === 'film') {
