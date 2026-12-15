@@ -355,3 +355,42 @@ button.frame{display:block;width:100%;padding:0}
 .vm .acts{display:flex;align-items:center;gap:22px}
 .vm .ext{color:var(--creme);border-bottom:1px solid var(--trait);padding-bottom:3px}
 .vm .ext:hover{border-color:var(--creme)}
+
+/* ---------- About : couleurs du logo ---------- */
+:root{--c1:#ffb000;--c2:#ff4d2e;--c3:#e0218a;--c4:#6a3cff;--c5:#1e9bff;--c6:#20e3d2}
+.vswitch{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(19,19,21,.92);border:1px solid var(--trait);font-size:13px;backdrop-filter:blur(10px)}
+.vswitch span{color:var(--gris);padding:0 10px}
+.vswitch a{padding:8px 14px;border-radius:999px;color:rgba(244,241,234,.75)}
+.vswitch a[aria-current]{background:var(--creme);color:var(--noir)}
+.aboutHead{padding-bottom:clamp(24px,3vw,40px)}
+.duoBand{position:relative;margin:0;height:min(82vh,52vw);min-height:300px;overflow:hidden;background:#000}
+.duoBand img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.duoBand::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,11,.0) 60%,rgba(10,10,11,.85) 100%)}
+.duoBand figcaption{position:absolute;left:0;right:0;bottom:clamp(18px,3vw,40px);z-index:2;display:flex;align-items:center;gap:18px}
+.end{font:600 clamp(15px,1.3vw,18px)/1 var(--display);letter-spacing:-.01em}
+.end.a{color:var(--c1)}.end.b{color:var(--c6)}
+.spec-line{flex:1;height:2px;border-radius:2px;background:var(--spectre);opacity:.9}
+.aboutIntro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;padding-top:clamp(64px,9vw,130px);padding-bottom:clamp(64px,9vw,120px)}
+@media (max-width:860px){.aboutIntro{grid-template-columns:1fr}}
+.services.spec{counter-reset:s}
+.services.spec li span{font:600 14px/1 var(--display)}
+.services.spec li:nth-child(6n+1) span{color:var(--c1)}.services.spec li:nth-child(6n+2) span{color:var(--c2)}.services.spec li:nth-child(6n+3) span{color:var(--c3)}
+.services.spec li:nth-child(6n+4) span{color:var(--c4)}.services.spec li:nth-child(6n+5) span{color:var(--c5)}.services.spec li:nth-child(6n+6) span{color:var(--c6)}
+.services.spec li{transition:padding .35s var(--ease)}
+.services.spec li:hover{padding-left:10px}
+.aboutDuo{padding-bottom:clamp(80px,10vw,140px)}
+.duo.spec .member .frame{box-shadow:inset 0 3px 0 var(--mc,var(--c1))}
+.duo.spec .member:nth-child(1){--mc:var(--c1)}.duo.spec .member:nth-child(2){--mc:var(--c6);margin-top:clamp(0px,8vw,120px)}
+.duo.spec .member .frame::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--mc)}
+.duo.spec .member .role{color:var(--mc)}
+.duo.spec .member .role::before{background:var(--mc)}
+@media (max-width:640px){.duo.spec .member:nth-child(2){margin-top:0}}
+
+/* Version B : la photo du duo seulement à travers les lettres */
+.clipHead{padding-bottom:clamp(40px,5vw,72px)}
+.clipTitle{display:flex;flex-direction:column;width:fit-content;font:800 clamp(60px,15vw,250px)/.84 var(--display);letter-spacing:-.055em;font-variation-settings:"opsz" 96;
+  background:url(../img/hero/lum-duo-clip.jpg) 50% 22%/cover no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+.clipTitle span{display:block}
+.clipMeta{display:flex;align-items:center;gap:18px;margin-top:clamp(20px,2.4vw,32px)}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.clipTitle{color:var(--creme);-webkit-text-fill-color:var(--creme);background:none}}
+.logoClip{display:block;width:100%;height:auto;overflow:visible}
