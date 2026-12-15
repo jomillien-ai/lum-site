@@ -213,8 +213,8 @@ window.LUM = {
       artist: "[Nom de l'artiste]",
       venue: "[Lieu]",
       date: "[Mois Année]",
-      type: "Live session",
-      provider: "vimeo", id: "", poster: "",
+      type: "[Type de réalisation]",
+      provider: "youtube", id: "1-F7w9RUXHs", poster: "",
       featured: true
     },
     {
