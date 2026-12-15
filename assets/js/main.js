@@ -400,8 +400,18 @@ if (page === 'contact') {
 /* Aperçu : variantes de la photo dans le logo (About version B) */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-clipv]'); if (!b) return;
-  $('#clipImg')?.setAttribute('href', `assets/img/hero/lum-duo-clip-${b.dataset.clipv}.jpg`);
+  clipV = b.dataset.clipv; setClip();
   $$('[data-clipv]').forEach(x => x.toggleAttribute('aria-current', x === b));
+});
+let clipV = 'couleur-leger', clipL = '';
+const setClip = () => {
+  $('#clipImg')?.setAttribute('href', `assets/img/hero/lum-duo-clip-${clipL}${clipV}.jpg`);
+  $('.logoClip')?.classList.toggle('dark', clipL === 'noir-');
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-clipl]'); if (!b) return;
+  clipL = b.dataset.clipl; setClip();
+  $$('[data-clipl]').forEach(x => x.toggleAttribute('aria-current', x === b));
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-clipf]'); if (!b) return;
