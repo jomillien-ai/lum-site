@@ -352,3 +352,6 @@ button.frame{display:block;width:100%;padding:0}
 .vbox{align-self:center;justify-self:center;width:min(92vw,calc(82vh * 16 / 9));aspect-ratio:16/9;background:#000}
 .vbox.vert{width:min(92vw,calc(84vh * 9 / 16),460px);aspect-ratio:9/16}
 .vbox iframe{width:100%;height:100%;border:0;display:block}
+.vm .acts{display:flex;align-items:center;gap:22px}
+.vm .ext{color:var(--creme);border-bottom:1px solid var(--trait);padding-bottom:3px}
+.vm .ext:hover{border-color:var(--creme)}

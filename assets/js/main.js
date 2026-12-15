@@ -80,18 +80,20 @@ const embedURL = f => f.provider === 'instagram'
   : `https://player.vimeo.com/video/${encodeURIComponent(f.id)}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`;
 /* Tous les films partagent le même cadre 16:9 et le même étalonnage ;
    la vidéo s'ouvre ensuite dans une fenêtre à son format réel (16:9 ou vertical). */
+const srcName = f => f.provider === 'instagram' ? 'Instagram' : f.provider === 'vimeo' ? 'Vimeo' : 'YouTube';
+const pageURL = f => f.provider === 'instagram' ? `https://www.instagram.com/p/${encodeURIComponent(f.id)}/` : f.provider === 'vimeo' ? `https://vimeo.com/${encodeURIComponent(f.id)}` : `https://www.youtube.com/watch?v=${encodeURIComponent(f.id)}`;
 const thumbOf = f => f.poster || (f.provider === 'youtube' && f.id ? `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/maxresdefault.jpg` : '');
 const player = (f, cls = '') => {
   if (!f.id) return `<div class="player ${cls}">${ph(16, 9, 'Vidéo')}<span class="note">Vimeo, YouTube ou Instagram · ajouter l'identifiant dans content.js</span></div>`;
   const th = thumbOf(f), vert = f.provider === 'instagram';
-  return `<div class="player ${cls}"><button class="poster" data-embed="${esc(embedURL(f))}" data-vert="${vert ? 1 : ''}" aria-label="Lire ${esc(plain(f.title))}">
+  return `<div class="player ${cls}"><button class="poster" data-embed="${esc(embedURL(f))}" data-vert="${vert ? 1 : ''}" data-src="${esc(srcName(f))}" data-page="${esc(pageURL(f))}" aria-label="Lire ${esc(plain(f.title))}">
     ${th ? `<img src="${esc(th)}" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.r&&this.src.includes('maxresdefault')){this.dataset.r=1;this.src=this.src.replace('maxresdefault','hqdefault')}else this.remove()">` : ''}
     <span class="pcard"><span class="macron"></span><span>${esc(f.provider === 'instagram' ? 'Instagram' : f.provider === 'vimeo' ? 'Vimeo' : 'YouTube')}</span></span>
     <span class="play"></span><span class="ptype">${t(f.type || '')}</span></button></div>`;
 };
 const vm = document.createElement('div');
 vm.className = 'vm'; vm.setAttribute('role', 'dialog'); vm.setAttribute('aria-modal', 'true'); vm.setAttribute('aria-label', 'Lecteur vidéo');
-vm.innerHTML = '<div class="bar"><span></span><button class="close">Close ✕</button></div><div class="vbox"></div>';
+vm.innerHTML = '<div class="bar"><span></span><span class="acts"><a class="ext" target="_blank" rel="noopener"></a><button class="close">Close ✕</button></span></div><div class="vbox"></div>';
 document.body.append(vm);
 let vmFrom = null;
 const closeVM = () => { vm.classList.remove('open'); $('.vbox', vm).innerHTML = ''; document.documentElement.style.overflow = ''; vmFrom?.focus?.(); };
@@ -104,6 +106,7 @@ document.addEventListener('click', e => {
   const box = $('.vbox', vm); box.className = 'vbox' + (b.dataset.vert ? ' vert' : '');
   box.innerHTML = `<iframe src="${esc(b.dataset.embed)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${esc(b.getAttribute('aria-label') || 'Vidéo')}"></iframe>`;
   $('.bar span', vm).textContent = (b.getAttribute('aria-label') || '').replace(/^Lire /, '');
+  const ext = $('.ext', vm); ext.href = b.dataset.page; ext.textContent = `Open on ${b.dataset.src} ↗`;
   vm.classList.add('open'); document.documentElement.style.overflow = 'hidden'; $('.close', vm).focus();
 });
 
