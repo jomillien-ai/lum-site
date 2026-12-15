@@ -222,8 +222,8 @@ window.LUM = {
       artist: "[Nom de l'artiste]",
       venue: "[Lieu]",
       date: "[Mois Année]",
-      type: "Teaser",
-      provider: "youtube", id: "", poster: "",
+      type: "[Type de réalisation]",
+      provider: "youtube", id: "9C1Qts8Me6M", poster: "",
       featured: false
     }
   ],
