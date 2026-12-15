@@ -368,6 +368,17 @@ if (page === 'photography') {
     const n = count(name);
     return `<li style="--k:${k}">${n ? `<button class="specTitle rv" data-f="${esc(name)}" aria-pressed="false">${esc(name)}<sup>${n}</sup></button>` : `<span class="specTitle rv">${esc(name)}</span>`}</li>`;
   }).join('');
+  /* Tous les noms sur une seule ligne : la taille s'ajuste à la largeur */
+  const fitNames = () => {
+    const ul = $('#artists'); if (!ul) return;
+    ul.style.removeProperty('--af');
+    const span = () => { const r = ul.getBoundingClientRect(), l = ul.lastElementChild?.getBoundingClientRect(); return l ? l.right - r.left : 0; };
+    for (let k = 0; k < 4 && span() > ul.clientWidth; k++) {
+      const f = parseFloat(getComputedStyle(ul).fontSize);
+      ul.style.setProperty('--af', Math.max(9, f * ul.clientWidth / span() * .99) + 'px');
+    }
+  };
+  fitNames(); document.fonts?.ready.then(fitNames); addEventListener('resize', fitNames);
   let cur = '';
   const filt = name => {
     cur = cur === name ? '' : name;
