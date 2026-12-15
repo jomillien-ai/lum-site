@@ -78,7 +78,7 @@ const embedURL = f => f.provider === 'youtube'
   : `https://player.vimeo.com/video/${encodeURIComponent(f.id)}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`;
 const player = (f, cls = '') => {
   const inner = f.id
-    ? `<button class="poster" data-embed="${esc(embedURL(f))}" aria-label="Lire ${esc(plain(f.title))}">${f.poster ? `<img src="${esc(f.poster)}" alt="" loading="lazy" decoding="async" data-fade class="ok">` : '<div class="ph"></div>'}<span class="play"></span></button>`
+    ? `<button class="poster" data-embed="${esc(embedURL(f))}" aria-label="Lire ${esc(plain(f.title))}">${(f.poster || f.provider === 'youtube') ? `<img src="${esc(f.poster || `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/hqdefault.jpg`)}" alt="" loading="lazy" decoding="async" class="ok" onerror="this.remove()">` : ''}<div class="ph" style="position:absolute;inset:0;z-index:-1"></div><span class="play"></span></button>`
     : `${ph(16, 9, 'Vidéo')}<span class="note">Vimeo ou YouTube · ajouter l'identifiant dans content.js</span>`;
   return `<div class="player ${cls}">${inner}</div>`;
 };

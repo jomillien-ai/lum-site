@@ -195,8 +195,8 @@ window.LUM = {
       artist: "[Nom de l'artiste]",
       venue: "[Lieu]",
       date: "[Mois Année]",
-      type: "Concert film",
-      provider: "vimeo", id: "", poster: "",
+      type: "[Type de réalisation]",
+      provider: "youtube", id: "lOtm85rpwGQ", poster: "",
       featured: true
     },
     {

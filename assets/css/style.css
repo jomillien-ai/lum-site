@@ -203,7 +203,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:150
 .player{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
 .player.scope{aspect-ratio:2.39/1}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.player .poster{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.player .poster{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;isolation:isolate}
 .player .poster img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s;filter:brightness(.8)}
 .player .poster:hover img{transform:scale(1.03);filter:brightness(.95)}
 .play{position:absolute;left:50%;top:50%;width:clamp(64px,7vw,96px);aspect-ratio:1;margin:calc(clamp(64px,7vw,96px) / -2) 0 0 calc(clamp(64px,7vw,96px) / -2);border-radius:50%;border:1px solid rgba(244,241,234,.6);display:grid;place-items:center;background:rgba(10,10,11,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .4s var(--ease),background .3s}
