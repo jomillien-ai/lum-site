@@ -486,3 +486,26 @@ button.frame{display:block;width:100%;padding:0}
 .card .tel{font-size:17px;margin-top:-4px}
 .card .tel a{color:rgba(244,241,234,.8)}
 .card .tel a:hover{color:var(--creme)}
+
+/* ---------- v7 : sous-onglets Film / Backstage + petites lumières sur les titres ---------- */
+.pageHead .eyebrow{font:600 13px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin:22px 0 14px}
+.subnav{display:inline-flex;gap:4px;margin-top:clamp(28px,3.5vw,44px);padding:5px;border:1px solid rgba(244,241,234,.12);border-radius:999px;background:rgba(244,241,234,.03)}
+.subnav a{position:relative;display:inline-flex;align-items:center;gap:10px;padding:11px 20px 11px 16px;border-radius:999px;font:600 15px/1 var(--display);letter-spacing:-.01em;color:rgba(244,241,234,.6);transition:color .3s,background .3s}
+.subnav a i{width:7px;height:7px;border-radius:50%;background:rgba(244,241,234,.25);transition:background .4s,box-shadow .4s}
+.subnav a:hover{color:var(--creme)}
+.subnav a:hover i{background:#ffb000;box-shadow:0 0 10px 2px rgba(255,176,0,.55)}
+.subnav a[aria-current]{color:var(--creme);background:rgba(244,241,234,.08)}
+.subnav a[aria-current] i{animation:lampe 6s linear infinite}
+.subnav a[aria-current]::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:2px;border-radius:2px;background:var(--spectre);background-size:200% 100%;animation:specShift 3s linear infinite;opacity:.9}
+@keyframes lampe{
+  0%,100%{background:#ffb000;box-shadow:0 0 12px 3px rgba(255,176,0,.6)}
+  20%{background:#ff4d2e;box-shadow:0 0 12px 3px rgba(255,77,46,.6)}
+  40%{background:#e0218a;box-shadow:0 0 12px 3px rgba(224,33,138,.6)}
+  60%{background:#6a3cff;box-shadow:0 0 12px 3px rgba(106,60,255,.6)}
+  80%{background:#1e9bff;box-shadow:0 0 12px 3px rgba(30,155,255,.6)}}
+/* Petite lumière qui glisse derrière les grands titres */
+.pageHead h1{position:relative;isolation:isolate}
+.pageHead h1::before{content:"";position:absolute;z-index:-1;left:0;top:50%;width:.9em;height:.9em;border-radius:50%;background:radial-gradient(circle,rgba(255,176,0,.55),rgba(224,33,138,.3) 40%,rgba(30,155,255,.12) 60%,rgba(30,155,255,0) 72%);filter:blur(24px);transform:translate(-30%,-50%);animation:halo 14s ease-in-out infinite;pointer-events:none}
+@keyframes halo{0%,100%{left:0;opacity:.6}50%{left:72%;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pageHead h1::before,.subnav a[aria-current] i,.subnav a[aria-current]::after{animation:none}}
+@media (max-width:600px){.subnav a{padding:10px 16px 10px 13px;font-size:14px}}
