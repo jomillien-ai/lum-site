@@ -7,7 +7,7 @@ const D = window.LUM || {};
 /* ---------- Langue : FR / EN ----------
    Choix mémorisé ; sinon langue du navigateur. Les textes { en, fr } de content.js
    sont remplacés par la bonne langue ; les textes fixes des pages portent data-fr. */
-const LANG = (() => { try { const s = localStorage.getItem('lum-lang'); if (s === 'fr' || s === 'en') return s; } catch {} return /^fr/i.test(navigator.language || '') ? 'fr' : 'en'; })();
+const LANG = (() => { const w = /lum-lang=(fr|en)/.exec(window.name || ''); if (w) return w[1]; try { const s = localStorage.getItem('lum-lang'); if (s === 'fr' || s === 'en') return s; } catch {} return /^fr/i.test(navigator.language || '') ? 'fr' : 'en'; })();
 const FR = LANG === 'fr';
 const loc = v => Array.isArray(v) ? v.map(loc) : v && typeof v === 'object' ? (('en' in v || 'fr' in v) && Object.keys(v).every(k => k === 'en' || k === 'fr') ? (v[LANG] ?? v.en ?? v.fr) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, loc(x)]))) : v;
 Object.keys(D).forEach(k => D[k] = loc(D[k]));
@@ -18,7 +18,7 @@ if (FR) document.querySelectorAll('[data-fr]').forEach(el => el.innerHTML = el.d
 document.querySelectorAll('[data-lang]').forEach(b => {
   b.innerHTML = `<span${FR ? '' : ' aria-current="true"'}>EN</span><span${FR ? ' aria-current="true"' : ''}>FR</span>`;
   b.setAttribute('aria-label', FR ? 'Switch to English' : 'Passer en français');
-  b.addEventListener('click', () => { try { localStorage.setItem('lum-lang', FR ? 'en' : 'fr'); } catch {} location.reload(); });
+  b.addEventListener('click', () => { const n = FR ? 'en' : 'fr'; window.name = 'lum-lang=' + n; try { localStorage.setItem('lum-lang', n); } catch {} location.reload(); });
 });
 /* Une photo peut être citée par son numéro de photothèque ("09") */
 const LIB = D.library || {};
