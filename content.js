@@ -30,7 +30,7 @@ window.LUM = {
     statement:
       "Lūm is a creative duo working where music meets image: live photography, concert films and backstage stories for artists, labels and productions.",
     // Adresse générale de Lūm (laisser vide "" tant qu'elle n'existe pas)
-    email: "",
+    email: "lume.concert@gmail.com",
     instagram: "",            // ex. "https://instagram.com/lum.studio"
     city: "[Ville]",
     // Image d'ouverture de l'accueil. heroVideo (mp4, muet, en boucle) est facultatif.
