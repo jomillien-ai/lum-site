@@ -337,3 +337,5 @@ button.frame{display:block;width:100%;padding:0}
 .arrRow figure button:hover{background:var(--trait)}
 .arr footer{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .arr .btn{min-height:40px;padding:0 16px;font-size:14px}
+.player.ig{aspect-ratio:4/5;max-height:80vh;margin-inline:auto;background:var(--charbon)}
+.film .player.ig{max-width:min(100%,520px)}

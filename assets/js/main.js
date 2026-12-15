@@ -73,14 +73,16 @@ const img = (p, alt, eager) => p && p.src
   ? `<img src="${esc(p.thumb || p.src)}" alt="${esc(plain(alt ?? p.alt ?? ''))}" ${p.w > 10 ? `width="${p.w}" height="${p.h}"` : ''} loading="${eager ? 'eager' : 'lazy'}" decoding="async" data-fade>`
   : ph(p?.w, p?.h);
 const coverOf = pr => pr.photos?.[pr.cover || 0] || pr.photos?.[0] || { w: 3, h: 2 };
-const embedURL = f => f.provider === 'youtube'
+const embedURL = f => f.provider === 'instagram'
+  ? `https://www.instagram.com/p/${encodeURIComponent(f.id)}/embed/`
+  : f.provider === 'youtube'
   ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.id)}?autoplay=1&rel=0&modestbranding=1`
   : `https://player.vimeo.com/video/${encodeURIComponent(f.id)}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`;
 const player = (f, cls = '') => {
   const inner = f.id
     ? `<button class="poster" data-embed="${esc(embedURL(f))}" aria-label="Lire ${esc(plain(f.title))}">${(f.poster || f.provider === 'youtube') ? `<img src="${esc(f.poster || `https://i.ytimg.com/vi/${encodeURIComponent(f.id)}/hqdefault.jpg`)}" alt="" loading="lazy" decoding="async" class="ok" onerror="this.remove()">` : ''}<div class="ph" style="position:absolute;inset:0;z-index:-1"></div><span class="play"></span></button>`
     : `${ph(16, 9, 'Vidéo')}<span class="note">Vimeo ou YouTube · ajouter l'identifiant dans content.js</span>`;
-  return `<div class="player ${cls}">${inner}</div>`;
+  return `<div class="player ${cls}${f.provider === 'instagram' ? ' ig' : ''}">${inner}</div>`;
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-embed]'); if (!b) return;

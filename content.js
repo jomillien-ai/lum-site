@@ -187,7 +187,7 @@ window.LUM = {
   ],
 
   /* ---------- FILM — LIVE & CONCERTS ----------
-     provider : "vimeo" ou "youtube" ; id : identifiant de la vidéo.
+     provider : "vimeo", "youtube" ou "instagram" ; id : identifiant de la vidéo.
      poster : image d'aperçu (facultatif, sinon cadre vide). */
   films: [
     {
@@ -224,6 +224,16 @@ window.LUM = {
       date: "[Mois Année]",
       type: "[Type de réalisation]",
       provider: "youtube", id: "9C1Qts8Me6M", poster: "",
+      featured: false
+    },
+    {
+      title: "[Titre de la vidéo]",
+      artist: "[Nom de l'artiste]",
+      venue: "[Lieu]",
+      date: "[Mois Année]",
+      type: "[Type de réalisation]",
+      // Instagram : id = la partie après /p/ ou /reel/ dans l'adresse
+      provider: "instagram", id: "DX9o_nbMXcX", poster: "",
       featured: false
     }
   ],
