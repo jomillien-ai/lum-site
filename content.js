@@ -224,14 +224,14 @@ window.LUM = {
     "Pierre de Maere":   { track: "Un jour je marierai un ange", spotify: "https://open.spotify.com/track/6IQZk98yvwlSVy9xSGvWbo" },
     "Fatoumata Diawara": { track: "Nterini", spotify: "https://open.spotify.com/track/4xAUEwVbO5BhqsH49CAOhI" },
     "ZAZ":               { track: "Je veux", spotify: "https://open.spotify.com/track/734dz1YaFITwawPpM25fSt" },
-    "Favé":              { track: "Flashback", spotify: "https://open.spotify.com/track/2PWJx5FwMrMVEaTjwYait1" },
+    "Favé":              { track: "Mode Avion", spotify: "https://open.spotify.com/artist/20JMfmzDb5cjHxEoMXXMyY" },
     "Aupinard":          { track: "j'ai encore rêvé d'elle", spotify: "https://open.spotify.com/track/60WnlL6rRVJbbEFjwHdSW1" },
     "EsDeeKid":          { track: "4 Raws", spotify: "https://open.spotify.com/track/554qQSs9lpRVq6TlaaiIKT" },
     "Broken Back":       { track: "Halcyon Birds", spotify: "https://open.spotify.com/track/1WC2ctyzNjpgkhF0dplias" },
     "Pépite":            { track: "", spotify: "https://open.spotify.com/artist/0oA0cg7ajEwV0EXKCAlQ63" },
     "Julien Granel":     { track: "Sunlight", spotify: "https://open.spotify.com/track/72dO0actkCPpF7dJIwXoV8" },
     "James Baker":       { track: "Ma base", spotify: "https://open.spotify.com/track/68KdYhrEppDrJKKfq2iPTC" },
-    "Amy Gadiaga":       { track: "BabyGoated", spotify: "https://open.spotify.com/track/3LcFFMjq0CDymzpIk69JS5" }
+    "Amy Gadiaga":       { track: "who knows", spotify: "https://open.spotify.com/artist/0dxlAHVTQOgD6ZRwSeit7x" }
   },
 
   photoProjects: [
