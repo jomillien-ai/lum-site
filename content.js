@@ -282,47 +282,47 @@ window.LUM = {
      poster : image d'aperçu (facultatif, sinon cadre vide). */
   films: [
     {
-      title: "[Titre du film]",
-      artist: "[Nom de l'artiste]",
-      venue: "[Lieu]",
-      date: "[Mois Année]",
-      type: "[Type de réalisation]",
+      title: "Je pardonne",
+      artist: "ZAZ",
+      venue: "",
+      date: "",
+      type: "Making of",
       provider: "youtube", id: "lOtm85rpwGQ", poster: "",
       featured: true
     },
     {
-      title: "[Titre du film]",
-      artist: "[Nom de l'artiste]",
-      venue: "[Lieu]",
-      date: "[Mois Année]",
-      type: "[Type de réalisation]",
+      title: "Animaux fragiles",
+      artist: "ZAZ & Ycare",
+      venue: "",
+      date: "",
+      type: "Making of",
       provider: "youtube", id: "xO5xqCCmvdY", poster: "",
       featured: true
     },
     {
-      title: "[Titre du film]",
-      artist: "[Nom de l'artiste]",
-      venue: "[Lieu]",
-      date: "[Mois Année]",
-      type: "[Type de réalisation]",
+      title: "Sains et saufs",
+      artist: "ZAZ",
+      venue: "",
+      date: "",
+      type: { en: "Album making of", fr: "Making of de l'album" },
       provider: "youtube", id: "1-F7w9RUXHs", poster: "",
       featured: true
     },
     {
-      title: "[Titre du film]",
-      artist: "[Nom de l'artiste]",
-      venue: "[Lieu]",
-      date: "[Mois Année]",
-      type: "[Type de réalisation]",
+      title: "Tout là-haut",
+      artist: "ZAZ",
+      venue: "",
+      date: "",
+      type: "Making of",
       provider: "youtube", id: "9C1Qts8Me6M", poster: "",
       featured: false
     },
     {
-      title: "[Titre de la vidéo]",
-      artist: "[Nom de l'artiste]",
-      venue: "[Lieu]",
-      date: "[Mois Année]",
-      type: "[Type de réalisation]",
+      title: "Les Arts O'Matik 2025",
+      artist: "Festival Les Arts O'Matik",
+      venue: "",
+      date: "2025",
+      type: "Aftermovie",
       provider: "youtube", id: "nXzpQeiN0h4", poster: "",
       featured: false
     }

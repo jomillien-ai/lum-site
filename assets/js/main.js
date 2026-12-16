@@ -198,8 +198,9 @@ const workTile = (pr, i) => {
     <div class="frame">${img(c, `${pr.artist} — ${pr.event}`)}</div>
     <div class="meta"><div><h3>${t(pr.artist)}</h3><p class="sub">${t(pr.event)}</p></div><span class="label">${t(pr.city)}<br>${t(pr.date)}</span></div></a>`;
 };
-const filmCard = f => `<article class="film rv">${player(f)}<h3>${t(f.title)}</h3><div class="sub"><span>${t(f.artist)}</span><span>${t(f.venue)}</span><span>${t(f.date)}</span><span>${t(f.type)}</span></div></article>`;
-const filmFeature = f => `<article class="filmFeature rv">${player(f, 'scope')}<div class="filmMeta"><h3>${t(f.title)}</h3><dl><dt>${UI.artist}</dt><dd>${t(f.artist)}</dd></dl><dl><dt>${UI.venue}</dt><dd>${t(f.venue)} · ${t(f.date)}</dd></dl><dl><dt>${UI.type}</dt><dd>${t(f.type)}</dd></dl></div></article>`;
+/* Un champ laissé vide ("") n'est simplement pas affiché. */
+const filmCard = f => `<article class="film rv">${player(f)}<h3>${t(f.title)}</h3><div class="sub">${[f.artist, f.venue, f.date, f.type].filter(Boolean).map(x => `<span>${t(x)}</span>`).join('')}</div></article>`;
+const filmFeature = f => `<article class="filmFeature rv">${player(f, 'scope')}<div class="filmMeta"><h3>${t(f.title)}</h3><dl><dt>${UI.artist}</dt><dd>${t(f.artist)}</dd></dl>${f.venue || f.date ? `<dl><dt>${UI.venue}</dt><dd>${[f.venue, f.date].filter(Boolean).map(t).join(' · ')}</dd></dl>` : ''}${f.type ? `<dl><dt>${UI.type}</dt><dd>${t(f.type)}</dd></dl>` : ''}</div></article>`;
 const mailLink = m => isTodo(m) || !m ? `<span>${t(m || '[email]')}</span>` : `<a href="mailto:${esc(m)}">${esc(m)}</a>`;
 const igLink = (url, handle) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">Instagram ${t(handle || '')}</a>` : `<span>Instagram ${t(handle || '[@instagram]')}</span>`;
 const memberCard = m => `<article class="member rv"><div class="frame">${img({ src: m.portrait, w: 800, h: 1000 }, `${plain(m.name)}, ${m.role}`)}</div>
