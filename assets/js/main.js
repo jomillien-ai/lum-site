@@ -535,7 +535,8 @@ if (page === 'services') {
 }
 
 if (page === 'film') {
-  const fs = D.films || [];
+  /* Les reels Instagram sont dans le téléphone en bas de page, pas dans la grille. */
+  const fs = (D.films || []).filter(f => f.provider !== 'instagram');
   fill('#filmList', (fs[0] ? filmFeature(fs[0]) : '') + `<div class="films">${fs.slice(1).map(filmCard).join('')}</div>`);
 }
 
