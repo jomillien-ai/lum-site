@@ -591,3 +591,6 @@ button.frame{display:block;width:100%;padding:0}
 @keyframes phSwipe{0%{transform:translateY(12px);opacity:0}30%{opacity:1}100%{transform:translateY(-2px);opacity:0}}
 .phone.swiped .phHint{opacity:0}
 @media (prefers-reduced-motion:reduce){.phHint i::after{animation:none}}
+
+/* v12 — accueil sans grain : photo débruitée et pas de grain pellicule sur l'accueil */
+body[data-page="home"]::after{display:none}

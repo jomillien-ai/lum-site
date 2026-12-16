@@ -474,7 +474,7 @@ if (page === 'photography') {
      d'où le bouton « Son ». Extraits officiels (Apple Music), lien Spotify. */
   const SND = D.sounds || {};
   const btn = $('#soundBtn'), chip = $('#nowPlaying');
-  const au = new Audio(); au.preload = 'none'; au.crossOrigin = 'anonymous';
+  const au = new Audio(); au.preload = 'none';
   let on = false, curA = '', stopT = 0, fadeT = 0;
   const cache = {};
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
@@ -504,12 +504,18 @@ if (page === 'photography') {
     const s = SND[name] || {};
     chip.innerHTML = `<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>${esc(name)}</b><span class="tt">…</span>${s.spotify ? `<a href="${esc(s.spotify)}" target="_blank" rel="noopener">${FR ? 'Écouter sur Spotify' : 'Listen on Spotify'} ↗</a>` : ''}<small>${FR ? 'Extrait' : 'Preview'} · Apple Music</small>`;
     chip.classList.add('on');
-    const hit = await find(name);
+    /* Extrait enregistré dans content.js (preview) : lecture immédiate, sans recherche.
+       Sinon, ou s'il ne marche plus, recherche sur Apple Music. */
+    const tryPlay = async url => { au.src = url; au.currentTime = 0; au.volume = 0; try { await au.play(); fade(.9, 700); return true; } catch (e) { return e && e.name === 'NotAllowedError'; } };
+    let ok = false;
+    if (s.preview) { $('.tt', chip).textContent = s.track || ''; ok = await tryPlay(s.preview); }
+    if (!ok) {
+      const hit = await find(name);
+      if (curA !== name) return;
+      if (hit) { $('.tt', chip).textContent = hit.title; ok = await tryPlay(hit.url); }
+    }
     if (curA !== name) return;
-    if (!hit) { $('.tt', chip).textContent = FR ? 'extrait indisponible' : 'preview unavailable'; return; }
-    $('.tt', chip).textContent = hit.title;
-    au.src = hit.url; au.currentTime = 0; au.volume = 0;
-    try { await au.play(); fade(.9, 700); } catch { return; }
+    if (!ok) { $('.tt', chip).textContent = ''; return; }
     stopT = setTimeout(() => { if (curA === name) stop(); }, 15000);
   };
   btn?.addEventListener('click', () => {

@@ -221,17 +221,17 @@ window.LUM = {
      automatiquement sur Apple Music à partir du nom + du titre) et le lien Spotify
      affiché pendant l'écoute. Laisser track vide = titre le plus connu trouvé. */
   sounds: {
-    "Pierre de Maere":   { track: "Un jour je marierai un ange", spotify: "https://open.spotify.com/track/6IQZk98yvwlSVy9xSGvWbo" },
-    "Fatoumata Diawara": { track: "Nterini", spotify: "https://open.spotify.com/track/4xAUEwVbO5BhqsH49CAOhI" },
-    "ZAZ":               { track: "Je veux", spotify: "https://open.spotify.com/track/734dz1YaFITwawPpM25fSt" },
-    "Favé":              { track: "Mode Avion", spotify: "https://open.spotify.com/artist/20JMfmzDb5cjHxEoMXXMyY" },
-    "Aupinard":          { track: "j'ai encore rêvé d'elle", spotify: "https://open.spotify.com/track/60WnlL6rRVJbbEFjwHdSW1" },
+    "Pierre de Maere":   { track: "Un jour je marierai un ange", spotify: "https://open.spotify.com/track/6IQZk98yvwlSVy9xSGvWbo", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1a/21/5a/1a215a99-8918-b2a7-b6ab-785828d754ac/mzaf_4419771295456785871.plus.aac.p.m4a" },
+    "Fatoumata Diawara": { track: "Nterini", spotify: "https://open.spotify.com/track/4xAUEwVbO5BhqsH49CAOhI", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/96/c5/55/96c5556b-4cf6-f3b0-0778-5978dd6049ab/mzaf_5162913060963294447.plus.aac.p.m4a" },
+    "ZAZ":               { track: "Je veux", spotify: "https://open.spotify.com/track/734dz1YaFITwawPpM25fSt", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/87/10/83/871083b9-3f9a-5cd0-38ae-a3fc1a6bdf95/mzaf_9494055021183912606.plus.aac.p.m4a" },
+    "Favé":              { track: "Mode Avion", spotify: "https://open.spotify.com/artist/20JMfmzDb5cjHxEoMXXMyY", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4d/5d/ca/4d5dcab3-fdc1-1e51-50cd-be367b1a0d9a/mzaf_4607976353216584298.plus.aac.p.m4a" },
+    "Aupinard":          { track: "j'ai encore rêvé d'elle", spotify: "https://open.spotify.com/track/60WnlL6rRVJbbEFjwHdSW1", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/d0/6d/cdd06dab-6594-e68f-9c2a-e916e4e32710/mzaf_8004745252142947618.plus.aac.p.m4a" },
     "EsDeeKid":          { track: "4 Raws", spotify: "https://open.spotify.com/track/554qQSs9lpRVq6TlaaiIKT" },
-    "Broken Back":       { track: "Halcyon Birds", spotify: "https://open.spotify.com/track/1WC2ctyzNjpgkhF0dplias" },
-    "Pépite":            { track: "", spotify: "https://open.spotify.com/artist/0oA0cg7ajEwV0EXKCAlQ63" },
-    "Julien Granel":     { track: "Sunlight", spotify: "https://open.spotify.com/track/72dO0actkCPpF7dJIwXoV8" },
-    "James Baker":       { track: "Ma base", spotify: "https://open.spotify.com/track/68KdYhrEppDrJKKfq2iPTC" },
-    "Amy Gadiaga":       { track: "who knows", spotify: "https://open.spotify.com/artist/0dxlAHVTQOgD6ZRwSeit7x" }
+    "Broken Back":       { track: "Halcyon Birds", spotify: "https://open.spotify.com/track/1WC2ctyzNjpgkhF0dplias", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1d/73/3a/1d733aa8-2c36-ed89-2591-2621bc579a32/mzaf_4924517001590320776.plus.aac.p.m4a" },
+    "Pépite":            { track: "Tant de peine", spotify: "https://open.spotify.com/artist/0oA0cg7ajEwV0EXKCAlQ63", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/a1/04/a0a1040b-4498-c146-995f-31c1e6331746/mzaf_6283412219159649981.plus.aac.p.m4a" },
+    "Julien Granel":     { track: "Sunlight", spotify: "https://open.spotify.com/track/72dO0actkCPpF7dJIwXoV8", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/81/8f/48818fd2-acb9-d8e7-cc34-7de8f9a8172c/mzaf_11531884643103876665.plus.aac.p.m4a" },
+    "James Baker":       { track: "Ma base", spotify: "https://open.spotify.com/track/68KdYhrEppDrJKKfq2iPTC", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/52/b0/b3/52b0b359-7865-7243-ecb5-f0784b5c1f7b/mzaf_60611485085780918.plus.aac.p.m4a" },
+    "Amy Gadiaga":       { track: "who knows", spotify: "https://open.spotify.com/artist/0dxlAHVTQOgD6ZRwSeit7x", preview: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5f/e6/47/5fe647f0-0f21-9564-a5af-c9e5eb1d350c/mzaf_13421378008638635210.plus.aac.p.m4a" }
   },
 
   photoProjects: [
