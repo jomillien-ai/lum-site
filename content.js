@@ -205,6 +205,15 @@ window.LUM = {
          "four" (4)        quatre verticales
          "wides-big" (3)   deux paysages l'un sur l'autre + une grande verticale */
   artists: ["Pierre de Maere", "Fatoumata Diawara", "ZAZ", "Favé", "Aupinard", "EsDeeKid", "Broken Back", "Pépite", "Julien Granel", "James Baker", "Amy Gadiaga"],
+  /* ---------- ACCUEIL : section « Photography — Live » ----------
+     Une seule mosaïque, photos de tous les artistes mélangées.
+     Mises en page possibles : big-left, big-right, big-center, wide-left,
+     wide-center, three, four, wides-big (comme pour la palette). */
+  homePhotos: [
+    { layout: "big-left",  photos: ["27", "25", "08", "22", "14"] },
+    { layout: "big-right", photos: ["19", "11", "04", "12", "30"] }
+  ],
+
   palette: [
     { layout: "big-left",    photos: ["10", "27", "19", "23", "25"] },   // bleus
     { layout: "wide-center", photos: ["04", "17", "24"] },

@@ -191,6 +191,17 @@ lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: tru
 lb.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(L.i + (dx < 0 ? 1 : -1)); sx = null; });
 
 /* ---------- Petits blocs réutilisés ---------- */
+/* Mises en page de la mosaïque (12 colonnes) : [lignes, [[colonne, ligne, largeur, hauteur], …]] */
+const LAY = {
+  'big-left':    [8, [[0,0,6,8],[6,0,3,4],[9,0,3,4],[6,4,3,4],[9,4,3,4]]],
+  'big-right':   [8, [[0,0,3,4],[3,0,3,4],[0,4,3,4],[3,4,3,4],[6,0,6,8]]],
+  'big-center':  [8, [[0,0,3,4],[0,4,3,4],[3,0,6,8],[9,0,3,4],[9,4,3,4]]],
+  'wide-left':   [4, [[0,0,6,4],[6,0,3,4],[9,0,3,4]]],
+  'wide-center': [4, [[0,0,3,4],[3,0,6,4],[9,0,3,4]]],
+  'three':       [5, [[0,0,4,5],[4,0,4,5],[8,0,4,5]]],
+  'four':        [4, [[0,0,3,4],[3,0,3,4],[6,0,3,4],[9,0,3,4]]],
+  'wides-big':   [8, [[0,0,6,4],[0,4,6,4],[6,0,6,8]]]
+};
 const projects = D.photoProjects || [];
 const workTile = (pr, i) => {
   const c = coverOf(pr);
@@ -401,7 +412,19 @@ if (page === 'home') {
   fill('#statement', `${t(D.site?.statement)}`);
   fill('#services', (D.services || []).map((s, i) => `<li>${esc(s)}<span>${String(i + 1).padStart(2, '0')}</span></li>`).join(''));
   vitrine();
-  fill('#homeWorks', projects.filter(p => p.featured).slice(0, 4).map(workTile).join(''));
+  /* Photography — Live : une seule mosaïque de photos mélangées (content.js homePhotos) */
+  const hp = $('#homePal');
+  if (hp) {
+    hp.innerHTML = (D.homePhotos || []).map(bd => {
+      const [rows, slots] = LAY[bd.layout] || LAY.four;
+      return `<div class="band" style="--rows:${rows}">${bd.photos.map((id, k) => {
+        const ph = pic(id); if (!ph || !slots[k]) return '';
+        const [c, r, w, h] = slots[k], big = w >= 6;
+        return `<a class="cell rv${big ? ' big' : ''}" href="photography.html" style="grid-area:${r + 1}/${c + 1}/span ${h}/span ${w};--d:${k * 70}ms;--mar:${w}/${h}" aria-label="${esc(plain(ph.artist || ''))}">${img(big ? { ...ph, thumb: ph.src } : ph, `${plain(ph.artist || '')}, live photo`)}<span class="glow" aria-hidden="true"></span><span class="hov"><b>${t(ph.artist || '')}</b><span>${t(ph.venue || '')}</span></span></a>`;
+      }).join('')}</div>`;
+    }).join('');
+    fadeImgs(hp); settle(hp);
+  }
   const fs = (D.films || []).filter(f => f.featured);
   fill('#homeFilm', (fs[0] ? filmFeature(fs[0]) : '') + `<div class="films">${fs.slice(1, 3).map(filmCard).join('')}</div>`);
   const b = (D.backstage || [])[0];
@@ -412,16 +435,6 @@ if (page === 'home') {
 if (page === 'photography') {
   /* v3 : les artistes en haut, puis une seule mosaïque « palette » rangée par couleur.
      Artiste / lieu / date : champs de la photo dans library, sinon ceux de son projet (ex. ZAZ). */
-  const LAY = {
-    'big-left':    [8, [[0,0,6,8],[6,0,3,4],[9,0,3,4],[6,4,3,4],[9,4,3,4]]],
-    'big-right':   [8, [[0,0,3,4],[3,0,3,4],[0,4,3,4],[3,4,3,4],[6,0,6,8]]],
-    'big-center':  [8, [[0,0,3,4],[0,4,3,4],[3,0,6,8],[9,0,3,4],[9,4,3,4]]],
-    'wide-left':   [4, [[0,0,6,4],[6,0,3,4],[9,0,3,4]]],
-    'wide-center': [4, [[0,0,3,4],[3,0,6,4],[9,0,3,4]]],
-    'three':       [5, [[0,0,4,5],[4,0,4,5],[8,0,4,5]]],
-    'four':        [4, [[0,0,3,4],[3,0,3,4],[6,0,3,4],[9,0,3,4]]],
-    'wides-big':   [8, [[0,0,6,4],[0,4,6,4],[6,0,6,8]]]
-  };
   const owner = id => projects.find(p => !p.series && p.photos.some(ph => ph.id === id));
   const info = ph => { const p = owner(ph.id) || {}; return {
     who: ph.artist || p.artist || '[Artiste]',
