@@ -568,3 +568,26 @@ button.frame{display:block;width:100%;padding:0}
   .phDots{right:-18px}
 }
 @media (prefers-reduced-motion:reduce){.phGlow,.igRing,.igRing b{animation:none}}
+
+/* v11 — téléphone : vraies vidéos verticales, swipe, son */
+.phScreen{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.phSlide.vid{cursor:pointer}
+.phSlide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b0b0c}
+.phSlide.vid::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(to top,rgba(10,10,11,.72),transparent);pointer-events:none}
+.phTitle{position:absolute;left:18px;right:18px;bottom:58px;z-index:2;font:600 14px/1.3 var(--f-body,inherit);color:var(--creme);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.phSlide.vid .phOpen{z-index:3}
+.phPause{position:absolute;left:50%;top:50%;z-index:2;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(10,10,11,.55);backdrop-filter:blur(6px);opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s;pointer-events:none}
+.phPause::before{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent var(--creme)}
+.phSlide.paused .phPause{opacity:1;transform:none}
+.phMute{position:absolute;top:22px;right:20px;z-index:4;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(10,10,11,.6);backdrop-filter:blur(8px);color:var(--creme);cursor:pointer}
+.phMute svg{width:20px;height:20px}
+.phMute .w{display:none}
+.phMute[aria-pressed="true"] .w{display:block}
+.phMute[aria-pressed="true"] .x{display:none}
+.phMute[aria-pressed="true"]{box-shadow:0 0 0 2px transparent,0 0 14px rgba(106,60,255,.55)}
+.phHint{position:absolute;right:16px;bottom:62px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--creme);opacity:.9;pointer-events:none;transition:opacity .4s;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.phHint i{width:22px;height:34px;border:1.6px solid currentColor;border-radius:12px;position:relative}
+.phHint i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:phSwipe 1.6s ease-in-out infinite}
+@keyframes phSwipe{0%{transform:translateY(12px);opacity:0}30%{opacity:1}100%{transform:translateY(-2px);opacity:0}}
+.phone.swiped .phHint{opacity:0}
+@media (prefers-reduced-motion:reduce){.phHint i::after{animation:none}}

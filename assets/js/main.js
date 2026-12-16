@@ -227,21 +227,59 @@ $$('[data-ig]').forEach(el => { if (D.site?.instagram) { el.href = D.site.instag
 /* =================== Instagram : téléphone au centre =================== */
 function igPhone() {
   const box = $('#igPhone'); if (!box) return;
-  const W = D.instagramWall || {}, posts = W.posts || [], acc = W.accounts || [];
+  const W = D.instagramWall || {}, acc = W.accounts || [];
+  /* Chaque entrée de posts : soit un identifiant Instagram (lecteur intégré d'Instagram),
+     soit { video: "assets/video/xx.mp4", poster: "assets/video/xx.jpg", link: "https://www.instagram.com/reel/…/", title } (vidéo hébergée sur le site). */
+  const posts = (W.posts || []).map(p => typeof p === 'string' ? { ig: p } : p);
+  const hasVid = posts.some(p => p.video);
   const accHTML = a => `<a class="igAcc rv" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="igRing" aria-hidden="true"><b>${esc(a.handle.replace('@', '').slice(0, 1).toUpperCase())}</b></span><span><b>${esc(a.handle)}</b><small>${esc(a.who || '')}</small></span><em>${FR ? 'Suivre' : 'Follow'} ↗</em></a>`;
+  const openTxt = `${FR ? 'Ouvrir sur Instagram' : 'Open on Instagram'} ↗`;
+  const slide = (p, k) => p.video
+    ? `<div class="phSlide vid" data-k="${k}"><video data-src="${esc(p.video)}"${p.poster ? ` poster="${esc(p.poster)}"` : ''} muted loop playsinline preload="none"></video>
+        <span class="phPause" aria-hidden="true"></span>
+        ${p.title ? `<span class="phTitle">${t(p.title)}</span>` : ''}
+        ${p.link ? `<a class="phOpen" href="${esc(p.link)}" target="_blank" rel="noopener">${openTxt}</a>` : ''}</div>`
+    : `<div class="phSlide" data-k="${k}"><iframe data-src="https://www.instagram.com/p/${encodeURIComponent(p.ig)}/embed/" title="Instagram ${k + 1}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" scrolling="no"></iframe><a class="phOpen" href="https://www.instagram.com/p/${encodeURIComponent(p.ig)}/" target="_blank" rel="noopener">${openTxt}</a></div>`;
   box.innerHTML = `<div class="igSide">${acc[0] ? accHTML(acc[0]) : ''}</div>
     <div class="phone rv"><div class="phGlow" aria-hidden="true"></div><div class="phBody"><div class="phNotch" aria-hidden="true"></div>
-      <div class="phScreen" tabindex="0" aria-label="Instagram">${posts.map((id, k) => `<div class="phSlide" data-k="${k}"><iframe data-src="https://www.instagram.com/p/${encodeURIComponent(id)}/embed/" title="Instagram ${k + 1}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" scrolling="no"></iframe><a class="phOpen" href="https://www.instagram.com/p/${encodeURIComponent(id)}/" target="_blank" rel="noopener">${FR ? 'Ouvrir sur Instagram' : 'Open on Instagram'} ↗</a></div>`).join('')}</div>
-      <div class="phDots">${posts.map((_, k) => `<button data-go="${k}" aria-label="${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div></div>
+      <div class="phScreen" tabindex="0" aria-label="Instagram">${posts.map(slide).join('')}</div>
+      ${hasVid ? `<button class="phMute" aria-pressed="false" aria-label="${FR ? 'Son' : 'Sound'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>` : ''}
+      <div class="phDots">${posts.map((_, k) => `<button data-go="${k}" aria-label="${k + 1}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
+      ${posts.length > 1 ? `<div class="phHint" aria-hidden="true"><i></i>${FR ? 'Glisser' : 'Swipe'}</div>` : ''}</div>
       <button class="phNav up" data-step="-1" aria-label="${FR ? 'Précédente' : 'Previous'}">↑</button><button class="phNav down" data-step="1" aria-label="${FR ? 'Suivante' : 'Next'}">↓</button></div>
     <div class="igSide">${acc[1] ? accHTML(acc[1]) : ''}</div>`;
-  const scr = $('.phScreen', box), dots = $$('.phDots button', box);
+  const phone = $('.phone', box), scr = $('.phScreen', box), dots = $$('.phDots button', box), slides = $$('.phSlide', box);
+  let sound = false, inView = false;
   const cur = () => Math.round(scr.scrollTop / scr.clientHeight);
   const go = k => scr.scrollTo({ top: Math.max(0, Math.min(posts.length - 1, k)) * scr.clientHeight, behavior: reduce ? 'auto' : 'smooth' });
-  box.addEventListener('click', e => { const s = e.target.closest('[data-step]'), d = e.target.closest('[data-go]'); if (s) go(cur() + +s.dataset.step); if (d) go(+d.dataset.go); });
-  scr.addEventListener('scroll', () => { const k = cur(); dots.forEach((d, i) => d.toggleAttribute('aria-current', i === k)); }, { passive: true });
+  const prime = v => { if (v && v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); } };
+  /* Une seule vidéo joue : celle qui est à l'écran ; la suivante se prépare. */
+  const sync = () => {
+    const k = cur();
+    dots.forEach((d, i) => d.toggleAttribute('aria-current', i === k));
+    slides.forEach((s, i) => {
+      const v = $('video', s); if (!v) return;
+      if (i === k && inView && !s.classList.contains('paused')) { prime(v); v.muted = !sound; v.play().catch(() => {}); }
+      else v.pause();
+    });
+    if (inView && slides[k + 1]) prime($('video', slides[k + 1]));
+    if (k > 0) phone.classList.add('swiped');
+  };
+  box.addEventListener('click', e => {
+    const s = e.target.closest('[data-step]'), d = e.target.closest('[data-go]'), m = e.target.closest('.phMute'), v = e.target.closest('.phSlide.vid');
+    if (s) go(cur() + +s.dataset.step);
+    if (d) go(+d.dataset.go);
+    if (m) { sound = !sound; m.setAttribute('aria-pressed', sound); sync(); }
+    if (v && !e.target.closest('a')) { v.classList.toggle('paused'); sync(); }
+  });
+  let tm; scr.addEventListener('scroll', () => { clearTimeout(tm); tm = setTimeout(sync, 90); const k = cur(); dots.forEach((d, i) => d.toggleAttribute('aria-current', i === k)); }, { passive: true });
+  scr.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); go(cur() + (e.key === 'ArrowDown' ? 1 : -1)); } });
   const load = () => $$('iframe[data-src]', box).forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); });
-  if ('IntersectionObserver' in window) { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); o.disconnect(); } }, { rootMargin: '300px' }); o.observe(box); } else load();
+  if ('IntersectionObserver' in window) {
+    const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); o.disconnect(); } }, { rootMargin: '300px' }); o.observe(box);
+    new IntersectionObserver(es => { inView = es[0].isIntersecting; sync(); }, { threshold: .35 }).observe(phone);
+  } else { load(); inView = true; sync(); }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) slides.forEach(s => $('video', s)?.pause()); else sync(); });
   settle(box);
 }
 igPhone();
