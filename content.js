@@ -358,14 +358,24 @@ window.LUM = {
   ],
 
   /* ---------- INSTAGRAM (accueil) : téléphone au centre ----------
-     posts : identifiants des publications / reels Instagram (la partie après
-     /p/ ou /reel/ dans l'adresse), dans l'ordre de défilement. */
+     posts, dans l'ordre de défilement. Deux façons d'ajouter une vidéo :
+     - vidéo hébergée sur le site (recommandé, lecture fiable) :
+       { video: "assets/video/xx.mp4", poster: "assets/video/xx.jpg", title: "…", link: "adresse du reel (facultatif)" }
+     - ou l'identifiant d'un reel Instagram (la partie après /p/ ou /reel/),
+       affiché avec le lecteur d'Instagram (moins fiable). */
   instagramWall: {
     accounts: [
       { handle: "@through_the_alphalens", url: "https://www.instagram.com/through_the_alphalens/", who: "Jonathan Millien" },
       { handle: "@godard_rem", url: "https://www.instagram.com/godard_rem/", who: "Rémi Godard" }
     ],
-    posts: ["DX9o_nbMXcX", "DV_P8cgjMZJ", "DU0bX-wDIgf"]
+    posts: [
+      { video: "assets/video/zaz-1.mp4", poster: "assets/video/zaz-1.jpg", title: "ZAZ — Live" },
+      { video: "assets/video/zaz-2.mp4", poster: "assets/video/zaz-2.jpg", title: { en: "ZAZ — On tour", fr: "ZAZ — En tournée" } },
+      { video: "assets/video/zaz-3.mp4", poster: "assets/video/zaz-3.jpg", title: { en: "ZAZ — On tour", fr: "ZAZ — En tournée" } },
+      { video: "assets/video/zaz-4.mp4", poster: "assets/video/zaz-4.jpg", title: "ZAZ — Live" },
+      { video: "assets/video/zaz-5.mp4", poster: "assets/video/zaz-5.jpg", title: { en: "ZAZ — On tour", fr: "ZAZ — En tournée" } },
+      { video: "assets/video/zaz-6.mp4", poster: "assets/video/zaz-6.jpg", title: "ZAZ — Live" }
+    ]
   },
 
   /* ---------- BACKSTAGE ----------
