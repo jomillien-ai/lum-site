@@ -29,8 +29,8 @@ window.LUM = {
     intro: { en: "A photographer and a filmmaker. From the stage to the screen.",
              fr: "Un photographe et un réalisateur. De la scène à l'écran." },
     statement: {
-      en: "Lūm is a photographer and a filmmaker. We grew up on stage, shooting live music, and we take that eye everywhere an image needs directing: films, music videos, portraits and visual stories for artists, labels, brands and productions.",
-      fr: "Lūm, c'est un photographe et un réalisateur. On a grandi sur scène, à photographier et filmer la musique live, et on emmène ce regard partout où une image doit être pensée : films, clips, portraits et récits visuels pour des artistes, des labels, des marques et des productions."
+      en: "Lūm is a photographer and a filmmaker sharing one obsession: light. Concert light first, where we learned to catch the moment that never plays twice. Today we bring that eye to every kind of image: films, music videos, portraits and visual stories for artists, labels, brands and productions.",
+      fr: "Lūm, c'est un photographe et un réalisateur réunis par la même obsession : la lumière. Celle des concerts d'abord, où l'on a appris à saisir l'instant qui ne se rejoue pas. Aujourd'hui, on met ce regard au service de toutes les images : films, clips, portraits et récits visuels pour des artistes, des labels, des marques et des productions."
     },
     // Adresse générale de Lūm (laisser vide "" tant qu'elle n'existe pas)
     email: "lumphotofilm@gmail.com",
@@ -384,10 +384,10 @@ window.LUM = {
     {
       kind: "photo",
       src: "assets/img/backstage/backstage-01.jpg", w: 3, h: 2,
-      title: "[Avant l'entrée en scène]",
-      artist: "[Nom de l'artiste]",
-      place: "[Salle, Ville]",
-      date: "[Mois Année]"
+      title: "ZAZ",
+      artist: "",
+      place: "",
+      date: ""
     },
     {
       kind: "video", provider: "vimeo", id: "", poster: "",

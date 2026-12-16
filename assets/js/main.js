@@ -405,7 +405,7 @@ if (page === 'home') {
   const fs = (D.films || []).filter(f => f.featured);
   fill('#homeFilm', (fs[0] ? filmFeature(fs[0]) : '') + `<div class="films">${fs.slice(1, 3).map(filmCard).join('')}</div>`);
   const b = (D.backstage || [])[0];
-  if (b) fill('#homeBackstage', `<a href="backstage.html" class="bsItem rv" style="--r:${b.w || 3}/${b.h || 2};display:grid"><div class="frame" style="cursor:pointer">${b.kind === 'photo' ? img(b, b.title) : ph(16, 9, 'Vidéo')}</div><p class="log"><strong>${t(b.title)}</strong><span>${t(b.artist)}</span><span>${t(b.place)}</span><span>${t(b.date)}</span></p></a>`);
+  if (b) fill('#homeBackstage', `<a href="backstage.html" class="bsItem rv" style="--r:${b.w || 3}/${b.h || 2};display:grid"><div class="frame" style="cursor:pointer">${b.kind === 'photo' ? img(b, b.title) : ph(16, 9, 'Vidéo')}</div><p class="log">${b.title ? `<strong>${t(b.title)}</strong>` : ''}${[b.artist, b.place, b.date].filter(Boolean).map(x => `<span>${t(x)}</span>`).join('')}</p></a>`);
   fill('#homeDuo', (D.members || []).map(memberCard).join(''));
 }
 
@@ -550,10 +550,10 @@ if (page === 'film') {
 if (page === 'backstage') {
   const items = D.backstage || [];
   const photos = items.map((b, i) => ({ ...b, i })).filter(b => b.kind === 'photo');
-  const list = photos.map(b => ({ ...b, cap: `${b.title} — ${b.artist}, ${b.place} · ${b.date}` }));
+  const list = photos.map(b => ({ ...b, cap: [b.title, [b.artist, [b.place, b.date].filter(Boolean).join(' · ')].filter(Boolean).join(', ')].filter(Boolean).join(' — ') }));
   fill('#bsList', items.map((b, i) => `<article class="bsItem rv" style="--r:${b.kind === 'video' ? '16/9' : `${b.w || 3}/${b.h || 2}`}">
       ${b.kind === 'video' ? player(b) : `<button class="frame" data-p="${photos.findIndex(p => p.i === i)}" aria-label="Agrandir">${img(b, b.title)}</button>`}
-      <p class="log"><strong>${t(b.title)}</strong><span>${t(b.artist)}</span><span>${t(b.place)}</span><span>${t(b.date)}</span></p></article>`).join(''));
+      <p class="log">${b.title ? `<strong>${t(b.title)}</strong>` : ''}${[b.artist, b.place, b.date].filter(Boolean).map(x => `<span>${t(x)}</span>`).join('')}</p></article>`).join(''));
   $('#bsList').addEventListener('click', e => { const f = e.target.closest('[data-p]'); if (f) openLB(list, +f.dataset.p); });
 }
 
