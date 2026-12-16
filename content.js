@@ -29,8 +29,8 @@ window.LUM = {
     intro: { en: "A photographer and a filmmaker. From the stage to the screen.",
              fr: "Un photographe et un réalisateur. De la scène à l'écran." },
     statement: {
-      en: "Lūm is a photographer and a filmmaker sharing one obsession: light. Concert light first, where we learned to catch the moment that never plays twice. Today we bring that eye to every kind of image: films, music videos, portraits and visual stories for artists, labels, brands and productions.",
-      fr: "Lūm, c'est un photographe et un réalisateur réunis par la même obsession : la lumière. Celle des concerts d'abord, où l'on a appris à saisir l'instant qui ne se rejoue pas. Aujourd'hui, on met ce regard au service de toutes les images : films, clips, portraits et récits visuels pour des artistes, des labels, des marques et des productions."
+      en: "Lūm is a photographer and a filmmaker. In every project, we go looking for the light: the light that reveals an artist, an emotion, a moment that never plays twice. We learned to find it at concerts, and today we chase it in every image we make: films, music videos, portraits and visual stories for artists, labels, brands and productions.",
+      fr: "Lūm, c'est un photographe et un réalisateur. Dans chaque projet, on part à la recherche de la lumière : celle qui révèle un artiste, une émotion, un instant qui ne se rejoue pas. On a appris à la trouver dans les concerts, et aujourd'hui on la cherche dans toutes nos images : films, clips, portraits et récits visuels pour des artistes, des labels, des marques et des productions."
     },
     // Adresse générale de Lūm (laisser vide "" tant qu'elle n'existe pas)
     email: "lumphotofilm@gmail.com",
